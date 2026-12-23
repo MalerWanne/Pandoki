@@ -1,0 +1,17 @@
+@extends('layout')
+@section('title','Insel-Leitstelle')
+@section('body_class','moderation-page')
+@section('content')
+<div class="mod-shell"><header class="mod-hero"><div><h1>Insel-Leitstelle</h1><p>{{ $total }} Konten · {{ $sanctions }} aktive Weltsperren</p></div><a class="button small" href="{{ route('pandoki.team.live') }}">Live-Teamzentrale</a><a class="button small" href="{{ route('pandoki.reports') }}">Moderation & Credits</a></header>
+@if(session('moderation_status'))<p class="mod-success">{{ session('moderation_status') }}</p>@endif
+<div class="admin-editor-grid"><section class="mod-card"><h2>Öffentliche Gebiete</h2>@forelse($regions as $r)<p>{{ config('adventure.regions.'.$r->region.'.name',$r->region) }} · {{ $r->total }} online</p>@empty<p>Gerade keine öffentlichen Spieler online.</p>@endforelse</section>
+@if(in_array($actor->role,['founder','administrator']))<section class="mod-card"><h2>Globale Durchsage</h2><form class="admin-edit-form" method="post" action="{{ route('pandoki.team.announce') }}">@csrf<label>Nachricht<select name="kind">@foreach($announcements as $key=>$name)<option value="{{ $key }}">{{ $name }}</option>@endforeach</select></label><button class="mod-primary">Drei Minuten anzeigen</button></form></section>@endif</div>
+<section class="mod-card"><h2>Spieleraktionen</h2><form method="get" class="friend-search"><input name="q" value="{{ $q }}" aria-label="Spielername" placeholder="Spieler suchen"><button class="button small">Suchen</button></form>
+@foreach($players as $p)<article class="mod-report"><div class="mod-report-info"><strong>{{ $p->name }} · {{ $p->role }}</strong><p>{{ config('adventure.regions.'.$p->region.'.name','Unbekannt') }} @if($p->until && \Carbon\Carbon::parse($p->until)->isFuture()) · gesperrt bis {{ $p->until }} @endif</p><p>Club: {{ $p->plan ?? 'Kein Plan' }} · {{ $p->status ?? '—' }} · {{ $p->source ?? '—' }}</p></div>
+@if(\App\Support\PandokiRanks::canActOn($actor,$p))<form method="post" class="admin-edit-form" action="{{ route('pandoki.team.tools.action',$p->id) }}">@csrf
+<label>Aktion<select name="kind"><option value="warn">Verwarnung</option><option value="ban1h">Weltsperre 1 h</option><option value="ban24h">Weltsperre 24 h</option><option value="unban">Weltsperre aufheben</option><option value="teleport">Zum Spieler reisen</option><option value="observe">Öffentliches Gebiet beobachten</option>@if(in_array($actor->role,['founder','administrator']))<option value="club_grant">Club manuell gewähren</option><option value="club_revoke">Manuellen Club entziehen</option>@endif</select></label>
+<label>Grund<select name="reason"><option value="support">Support</option><option value="spam">Spam</option><option value="harassment">Belästigung</option><option value="rule_violation">Regelverstoß</option><option value="other">Sonstiges</option></select></label>
+@if(in_array($actor->role,['founder','administrator']))<label>Nur bei Club-Vergabe: Laufzeit<select name="plan"><option value="">Wählen</option>@foreach(config('pandoki_club.plans') as $key=>$plan)<option value="{{ $key }}">{{ $plan['name'] }}</option>@endforeach</select></label>@endif
+<button class="mod-primary">Ausführen</button></form>@endif</article>@endforeach
+<div class="admin-page-nav">@if($players->previousPageUrl())<a href="{{ $players->previousPageUrl() }}">Zurück</a>@endif Seite {{ $players->currentPage() }} @if($players->nextPageUrl())<a href="{{ $players->nextPageUrl() }}">Weiter</a>@endif</div></section></div>
+@endsection
