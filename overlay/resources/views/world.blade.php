@@ -2,7 +2,7 @@
 @section('title','Pandoki-Insel')
 @section('body_class','game-page immersion-page')
 @push('styles')
-<link rel="stylesheet" href="{{ asset('pandoki/game.css') }}?v=1.0.0-beta.27">
+<link rel="stylesheet" href="{{ asset('pandoki/game.css') }}?v=1.0.0-beta.28">
 @endpush
 @section('content')
 <div class="island-session world-v2 world-v3" id="game-window" aria-label="Pandoki-Spiel">
@@ -13,6 +13,7 @@
    data-chat="{{ route('world.chat') }}" data-chat-report="{{ route('world.chat.report') }}"></canvas>
   <div class="world-tooltip" id="world-tooltip" hidden></div>
  </div>
+ <div class="fx-veil" aria-hidden="true"></div>
 
   <header class="in-world-hud">
    <div class="hud-location"><span class="game-illustration icon-map"></span><div><h1 id="world-name">Bambuslichtung</h1><p id="region-desc">Willkommen auf der Insel</p></div><button type="button" class="g-time" data-panel="islandlife" disabled title="Inselaktivitäten öffnen"><span id="next-hud">Inselzeit</span></button><b id="region-title" class="visually-hidden">Bambuslichtung</b></div>
@@ -39,6 +40,8 @@
    <p><span class="connection-dot"></span> <span id="online-count">Verbinde …</span></p>
    <button type="button" class="area-button" id="sound-toggle" aria-pressed="false">Musik aktivieren</button>
    <button type="button" class="area-button" id="fullscreen-toggle">Vollbild / Fenster</button>
+   <button type="button" class="area-button" id="effects-toggle" aria-pressed="true">Lebendige Welt: an</button>
+   <button type="button" class="area-button" id="arrows-toggle" aria-pressed="false">Pfeiltasten: aus</button>
    <button type="button" class="area-button" id="help-button">Spielhilfe</button>
    @can('moderate-pandoki')<button id="team-toggle" class="area-button team-control" type="button" data-team-url="{{ route('pandoki.reports') }}">Teamzentrale</button>@endcan
    <a class="exit-world" href="{{ route('worlds') }}">Welt verlassen</a>
@@ -54,6 +57,10 @@
   <div id="game-dialogue" class="guide adventure-guide" hidden role="region" aria-label="Dialog">
     <div class="guide-medallion" aria-hidden="true"></div><div class="guide-content"><strong id="dialogue-name">Miko</strong><p id="dialogue-text"></p><div class="guide-actions"><button type="button" class="quiet-action" id="dialogue-close">Schließen</button><button type="button" class="mini-action" id="dialogue-next">Weiter ▶</button></div></div>
   </div>
+  <div class="fx-vignette" aria-hidden="true"></div>
+  <div class="fx-layer" id="fx-layer" aria-hidden="true"></div>
+  <div class="scene-title" id="scene-title" role="status" hidden></div>
+  <div class="level-up" id="level-up" role="status" hidden></div>
   <div id="room-loading" class="room-loading"><span>Die Insel erwacht …</span></div>
 
   <div class="panel-shade" id="panel-shade" hidden></div>
@@ -104,5 +111,7 @@
 <script type="application/json" id="chat-catalog">@json(['presets'=>config('pandoki_chat.presets'),'emoji'=>config('pandoki_chat.emoji')])</script>
 @endsection
 @push('scripts')
-<script src="{{ asset('pandoki/adventure.js') }}?v=1.0.0-beta.27" defer></script>
+<script src="{{ asset('pandoki/effects.js') }}?v=1.0.0-beta.28" defer></script>
+<script src="{{ asset('pandoki/objects.js') }}?v=1.0.0-beta.28" defer></script>
+<script src="{{ asset('pandoki/adventure.js') }}?v=1.0.0-beta.28" defer></script>
 @endpush

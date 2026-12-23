@@ -279,3 +279,36 @@
   #game-window .map-panel .map-sum{display:none}.map-box{width:100%;max-height:none;aspect-ratio:auto;height:max(150px,calc(100dvh - 166px))}.map-side{position:absolute;margin:0;width:240px;right:8px;top:6px;bottom:6px}.map-photo{height:44px}
 }
 @media(prefers-reduced-motion:reduce){#game-window *{transition:none!important}.map-ripple{animation:none;opacity:0}}
+
+/* Beta 28: cinematic layer */
+#game-window .fx-vignette{position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at 50% 46%,transparent 56%,#1a100626 78%,#1206004f 100%)}
+#game-window .fx-layer{position:absolute;inset:0;pointer-events:none;z-index:8;overflow:hidden}
+#game-window #adventure-stage.scene-in{animation:scene-in 1.5s cubic-bezier(.16,.8,.3,1)}
+@keyframes scene-in{from{transform:scale(1.13)}to{transform:none}}
+#game-window #adventure-stage.scene-in+.fx-veil{animation:veil-out 1.1s ease-out both}
+#game-window .fx-veil{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;background:#0e1d17}
+@keyframes veil-out{from{opacity:.95}to{opacity:0}}
+#game-window .scene-title{position:absolute;left:0;right:0;top:23%;z-index:7;pointer-events:none;text-align:center;opacity:0}
+#game-window .scene-title[hidden],#game-window .level-up[hidden]{display:none}
+#game-window .scene-title strong{display:block;font-size:clamp(38px,7vw,84px);line-height:1.02;font-weight:700;color:#ffe9a4;-webkit-text-stroke:clamp(5px,.7vw,9px) #4a2b12;paint-order:stroke fill;text-shadow:0 7px 0 #2d180799,0 0 46px #ffd56f99}
+#game-window .scene-title span{display:inline-block;margin-top:12px;padding:5px 20px 6px;border-radius:99px;background:#4a2b12e0;color:#fff3cf;font-size:clamp(14px,1.5vw,19px)}
+#game-window .scene-title.play{animation:title-play 2.8s both}
+@keyframes title-play{0%{opacity:0;transform:translateY(26px) scale(.8)}16%{opacity:1;transform:translateY(-4px) scale(1.04)}24%,76%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-22px) scale(1.03)}}
+#game-window .fx-reward{position:absolute;transform:translate(-50%,-50%);font-size:23px;font-weight:700;color:#ffdf6b;-webkit-text-stroke:5px #4a2b12;paint-order:stroke fill;white-space:nowrap;animation:reward-up 1.8s ease-out both}
+#game-window .fx-reward.xp{color:#c9f07c;margin-top:28px}
+@keyframes reward-up{0%{opacity:0;margin-left:0;transform:translate(-50%,0) scale(.5)}15%{opacity:1;transform:translate(-50%,-34px) scale(1.18)}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-120px) scale(1)}}
+#game-window .fx-coin{position:absolute;width:24px;height:24px;border-radius:50%;border:3px solid #7a4a10;background:radial-gradient(circle at 35% 30%,#fff6b8,#ffcf43 55%,#dd9416);box-shadow:0 0 14px #ffd75caa}
+#game-window .fx-pulse{animation:coin-pulse .26s}
+@keyframes coin-pulse{50%{transform:scale(1.14);filter:brightness(1.3)}}
+#game-window .level-up{position:absolute;inset:0;z-index:30;pointer-events:none;overflow:hidden;display:grid;align-content:center;justify-items:center;text-align:center;background:radial-gradient(circle,#ffd76b55,#1a0f0599 68%);animation:level-fade 3.6s both}
+#game-window .level-up strong{position:relative;font-size:clamp(44px,8vw,96px);line-height:1.1;color:#ffe58c;-webkit-text-stroke:9px #4a2b12;paint-order:stroke fill;text-shadow:0 8px 0 #2d180799;animation:title-pop .7s .15s cubic-bezier(.2,1.7,.4,1) both}
+#game-window .level-up span{position:relative;padding:6px 22px;border-radius:99px;background:#4a2b12e6;color:#fff3cf;font-size:18px}
+#game-window .fx-medal{position:relative;width:128px;height:128px;display:grid;place-items:center;border-radius:50%;border:8px solid #7a4a10;background:radial-gradient(circle at 35% 28%,#fff8c9,#ffcb3d 58%,#e08f15);color:#5b3210;font-size:62px;font-weight:700;box-shadow:0 0 0 6px #ffe89a,0 0 70px #ffd35c;animation:title-pop .7s cubic-bezier(.2,1.7,.4,1) both}
+#game-window .fx-rays{position:absolute;left:50%;top:50%;width:170vmax;height:170vmax;margin:-85vmax;background:repeating-conic-gradient(#fff0a63d 0 9deg,transparent 9deg 20deg);-webkit-mask:radial-gradient(circle,#000,transparent 58%);mask:radial-gradient(circle,#000,transparent 58%);animation:rays-turn 16s linear infinite}
+#game-window .fx-confetti{position:absolute;top:-24px;width:11px;height:17px;border-radius:3px;animation:confetti-fall linear both}
+@keyframes level-fade{0%,100%{opacity:0}8%,84%{opacity:1}}@keyframes title-pop{from{transform:scale(0) rotate(-14deg)}to{transform:none}}@keyframes rays-turn{to{transform:rotate(1turn)}}@keyframes confetti-fall{to{transform:translate(var(--drift),110vh) rotate(900deg)}}
+#game-window .dock-icon{transition:transform .18s cubic-bezier(.2,1.8,.4,1)}
+@media(hover:hover){#game-window .dock-icon:hover{transform:translateY(-7px) scale(1.09)}}
+#game-window .dock-icon:active{transform:scale(.93)}
+#game-window:not(.show-arrows) .touch-direction,#game-window:not(.show-arrows) #touch-jump{display:none}
+@media(prefers-reduced-motion:reduce){#game-window #adventure-stage.scene-in,#game-window .fx-medal,#game-window .fx-rays,#game-window .level-up strong{animation:none}#game-window .scene-title.play,#game-window .fx-reward{animation-timing-function:steps(1)}}
