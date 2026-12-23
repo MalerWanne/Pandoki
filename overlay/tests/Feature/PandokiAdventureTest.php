@@ -14,13 +14,14 @@ class PandokiAdventureTest extends TestCase {
  }
  private function action(string $action,array $fields=[]){return $this->postJson('/world/action',array_merge(['action'=>$action],$fields));}
  public function test_free_regions_are_travelable_and_presence_is_room_scoped():void{
+  $this->travelTo(now('Europe/Berlin')->setTime(21,0)); // the firefly garden is only open at night
   $a=$this->player('AlphaPanda');$b=$this->player('BetaPanda');
   $this->actingAs($a)->postJson('/world/state')->assertOk();
   $this->actingAs($b)->postJson('/world/state')->assertOk()->assertJsonCount(2,'players');
   $this->actingAs($a);
   foreach(config('adventure.regions') as $key=>$v)if(isset($v['pin'])&&empty($v['club_only'])&&empty($v['story_unlock']))$this->action('travel',['region'=>$key])->assertOk()->assertJsonPath('me.region',$key);
   $this->postJson('/world/state')->assertOk()->assertJsonCount(1,'players');
-  $this->assertSame(19,DB::table('pandoki_visits')->where('user_id',$a->id)->distinct()->count('region'));
+  $this->assertSame(22,DB::table('pandoki_visits')->where('user_id',$a->id)->distinct()->count('region'));
   $this->action('quest',['quest'=>'island_explorer'])->assertOk()->assertJsonPath('panel.coins',365);
   $this->action('quest',['quest'=>'island_explorer'])->assertOk()->assertJsonPath('panel.coins',365);
   $this->action('travel',['region'=>'not-a-room'])->assertUnprocessable();

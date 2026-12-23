@@ -210,7 +210,15 @@ class WorldController extends Controller
         $contest=DB::table('pandoki_house_votes as v')->join('users as u','u.id','=','v.owner_id')->join('pandoki_adventures as a','a.user_id','=','v.owner_id')
           ->where('v.month',$month)->where('a.showcase',true)->groupBy('u.id','u.name')->select('u.id','u.name',DB::raw('COUNT(*) as votes'))->orderByDesc('votes')->orderBy('u.id')->limit(10)->get();
         $event=array_merge($this->event(),['claimed'=>in_array('event:'.$this->today(),$rewards,true)]);
-        return ['owned'=>$owned,'equipped'=>$this->nextEquipment($id,$this->unpack($a->equipped)),'home'=>$this->roomFurniture($id,$this->presence($id)->region==='home'?($this->presence($id)->home_room??'hall'):'hall'),'pet'=>$pet,'quests'=>$quests,'story'=>$this->storyProgress($id),'friends'=>$friends,'blocks'=>$blocks,'event'=>$event,'contest'=>['month'=>$month,'opted_in'=>(bool)$a->showcase,'leaders'=>$contest],'metrics'=>$metrics,'coins'=>$p->coins,'level'=>$p->level,'experience'=>$p->experience,'life'=>$this->lifePanel($id),'expeditions'=>$this->expeditionPanel($id,$a,$friends),'next'=>$this->nextPanel($id,$a,$friends),'field'=>$this->fieldPanel($id),'horizon'=>$this->horizonPanel($id,$a,$friends)];
+        return ['owned'=>$owned,'equipped'=>$this->nextEquipment($id,$this->unpack($a->equipped)),'home'=>$this->roomFurniture($id,$this->presence($id)->region==='home'?($this->presence($id)->home_room??'hall'):'hall'),'pet'=>$pet,'quests'=>$quests,'story'=>$this->storyProgress($id),'friends'=>$friends,'blocks'=>$blocks,'event'=>$event,'contest'=>['month'=>$month,'opted_in'=>(bool)$a->showcase,'leaders'=>$contest],'metrics'=>$metrics,'coins'=>$p->coins,'level'=>$p->level,'experience'=>$p->experience,'life'=>$this->lifePanel($id),'expeditions'=>$this->expeditionPanel($id,$a,$friends),'next'=>$this->nextPanel($id,$a,$friends),'field'=>$this->fieldPanel($id),'horizon'=>$this->horizonPanel($id,$a,$friends),'map'=>$this->islandMap($id)];
+    }
+    /** Where the player has been and how many pandas are visible per region. Homes and observers stay private. */
+    private function islandMap(int $id): array {
+        return [
+            'visited'=>DB::table('pandoki_visits')->where('user_id',$id)->distinct()->pluck('region')->all(),
+            'players'=>(object)DB::table('pandoki_presences')->whereNotIn('region',['home','tutorial'])->where('spectating',false)->where('last_seen_at','>=',now()->subSeconds(18))
+                ->groupBy('region')->selectRaw('region, COUNT(*) as pandas')->pluck('pandas','region')->map(fn($n)=>(int)$n)->all(),
+        ];
     }
     private function travel(int $id,string $region,int $owner=0): void {
         abort_if($region==='tutorial',403,'Nur neue Spieler können die Akademie betreten.');

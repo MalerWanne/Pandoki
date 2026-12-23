@@ -2,7 +2,7 @@
 // The entire world catalog is server-owned. Coordinates refer to 960 × 600.
 return [
  'regions'=>[
-  'festival'=>['name'=>'Festwiese','description'=>'Die Insel feiert gemeinsam','art'=>'seasonal-world.png','tile'=>[0,0],'pin'=>[53,79],'landmarks'=>[]],
+  'festival'=>['name'=>'Festwiese','description'=>'Die Insel feiert gemeinsam','art'=>'seasonal-world.png','tile'=>[0,0],'pin'=>[57,68],'landmarks'=>[]],
   'night_grove'=>['name'=>'Glühwürmchengarten','description'=>'Ein geheimer Garten, der nur nachts erwacht','art'=>'forest-hd.png','tile'=>null,'pin'=>[25,31],'landmarks'=>[],'night_only'=>true],
   'pet_school'=>['name'=>'Doki-Akademie','description'=>'Spielplatz, Pflege und Trickschule','art'=>'home-rooms.png','tile'=>[0,1],'pin'=>[72,73],'landmarks'=>[]],
 
