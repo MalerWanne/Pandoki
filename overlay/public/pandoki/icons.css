@@ -1,0 +1,88 @@
+/* Pandoki hand-painted icon atlas. Icons are presentation only. */
+.pdki{display:inline-block;width:24px;height:24px;flex-shrink:0;vertical-align:middle;background-repeat:no-repeat;background-color:transparent;font-size:0!important;line-height:1;filter:drop-shadow(0 1px 1px #182b2130)}
+.pdki[data-pdk-icon="chat"]{background-image:url("art/ui-icons.webp");background-size:500% 500%;background-position:0% 0%}
+.pdki[data-pdk-icon="smile"]{background-image:url("art/ui-icons.webp");background-size:500% 500%;background-position:25% 0%}
+.pdki[data-pdk-icon="quick"]{background-image:url("art/ui-icons.webp");background-size:500% 500%;background-position:50% 0%}
+.pdki[data-pdk-icon="send"]{background-image:url("art/ui-icons.webp");background-size:500% 500%;background-position:75% 0%}
+.pdki[data-pdk-icon="gear"], .pdki[data-pdk-icon="DEV"]{background-image:url("art/ui-icons.webp");background-size:500% 500%;background-position:100% 0%}
+.pdki[data-pdk-icon="coin"]{background-image:url("art/ui-icons.webp");background-size:500% 500%;background-position:0% 25%}
+.pdki[data-pdk-icon="medal"], .pdki[data-pdk-icon="club"], .pdki[data-pdk-icon="OWNER"], .pdki[data-pdk-icon="CLUB"], .pdki[data-pdk-icon="PREM"]{background-image:url("art/ui-icons.webp");background-size:500% 500%;background-position:25% 25%}
+.pdki[data-pdk-icon="compass"]{background-image:url("art/ui-icons.webp");background-size:500% 500%;background-position:50% 25%}
+.pdki[data-pdk-icon="questmark"]{background-image:url("art/ui-icons.webp");background-size:500% 500%;background-position:75% 25%}
+.pdki[data-pdk-icon="check"]{background-image:url("art/ui-icons.webp");background-size:500% 500%;background-position:100% 25%}
+.pdki[data-pdk-icon="lock"]{background-image:url("art/ui-icons.webp");background-size:500% 500%;background-position:0% 50%}
+.pdki[data-pdk-icon="door"]{background-image:url("art/ui-icons.webp");background-size:500% 500%;background-position:25% 50%}
+.pdki[data-pdk-icon="paw"]{background-image:url("art/ui-icons.webp");background-size:500% 500%;background-position:50% 50%}
+.pdki[data-pdk-icon="report"]{background-image:url("art/ui-icons.webp");background-size:500% 500%;background-position:75% 50%}
+.pdki[data-pdk-icon="shield"], .pdki[data-pdk-icon="team"], .pdki[data-pdk-icon="ADMIN"], .pdki[data-pdk-icon="GM"], .pdki[data-pdk-icon="GA"]{background-image:url("art/ui-icons.webp");background-size:500% 500%;background-position:100% 50%}
+.pdki[data-pdk-icon="gift"]{background-image:url("art/ui-icons.webp");background-size:500% 500%;background-position:0% 75%}
+.pdki[data-pdk-icon="heart"], .pdki[data-pdk-icon="HELP"]{background-image:url("art/ui-icons.webp");background-size:500% 500%;background-position:25% 75%}
+.pdki[data-pdk-icon="scroll"]{background-image:url("art/ui-icons.webp");background-size:500% 500%;background-position:50% 75%}
+.pdki[data-pdk-icon="close"]{background-image:url("art/ui-icons.webp");background-size:500% 500%;background-position:75% 75%}
+.pdki[data-pdk-icon="search"]{background-image:url("art/ui-icons.webp");background-size:500% 500%;background-position:100% 75%}
+.pdki[data-pdk-icon="music"]{background-image:url("art/ui-icons.webp");background-size:500% 500%;background-position:0% 100%}
+.pdki[data-pdk-icon="fullscreen"]{background-image:url("art/ui-icons.webp");background-size:500% 500%;background-position:25% 100%}
+.pdki[data-pdk-icon="arrow"]{background-image:url("art/ui-icons.webp");background-size:500% 500%;background-position:50% 100%}
+.pdki[data-pdk-icon="eye"]{background-image:url("art/ui-icons.webp");background-size:500% 500%;background-position:75% 100%}
+.pdki[data-pdk-icon="moon"]{background-image:url("art/ui-icons.webp");background-size:500% 500%;background-position:100% 100%}
+.pdki[data-pdk-icon="bamboo"], .pdki[data-pdk-icon="life"]{background-image:url("art/world-icons.webp");background-size:500% 500%;background-position:0% 0%}
+.pdki[data-pdk-icon="wood"]{background-image:url("art/world-icons.webp");background-size:500% 500%;background-position:25% 0%}
+.pdki[data-pdk-icon="fish"]{background-image:url("art/world-icons.webp");background-size:500% 500%;background-position:50% 0%}
+.pdki[data-pdk-icon="crystal"]{background-image:url("art/world-icons.webp");background-size:500% 500%;background-position:75% 0%}
+.pdki[data-pdk-icon="shell"]{background-image:url("art/world-icons.webp");background-size:500% 500%;background-position:100% 0%}
+.pdki[data-pdk-icon="water"]{background-image:url("art/world-icons.webp");background-size:500% 500%;background-position:0% 25%}
+.pdki[data-pdk-icon="flower"]{background-image:url("art/world-icons.webp");background-size:500% 500%;background-position:25% 25%}
+.pdki[data-pdk-icon="seed"]{background-image:url("art/world-icons.webp");background-size:500% 500%;background-position:50% 25%}
+.pdki[data-pdk-icon="mushroom"]{background-image:url("art/world-icons.webp");background-size:500% 500%;background-position:75% 25%}
+.pdki[data-pdk-icon="thread"]{background-image:url("art/world-icons.webp");background-size:500% 500%;background-position:100% 25%}
+.pdki[data-pdk-icon="feather"]{background-image:url("art/world-icons.webp");background-size:500% 500%;background-position:0% 50%}
+.pdki[data-pdk-icon="food"]{background-image:url("art/world-icons.webp");background-size:500% 500%;background-position:25% 50%}
+.pdki[data-pdk-icon="pickaxe"]{background-image:url("art/world-icons.webp");background-size:500% 500%;background-position:50% 50%}
+.pdki[data-pdk-icon="lantern"]{background-image:url("art/world-icons.webp");background-size:500% 500%;background-position:75% 50%}
+.pdki[data-pdk-icon="fire"]{background-image:url("art/world-icons.webp");background-size:500% 500%;background-position:100% 50%}
+.pdki[data-pdk-icon="key"]{background-image:url("art/world-icons.webp");background-size:500% 500%;background-position:0% 75%}
+.pdki[data-pdk-icon="snow"]{background-image:url("art/world-icons.webp");background-size:500% 500%;background-position:25% 75%}
+.pdki[data-pdk-icon="mail"]{background-image:url("art/world-icons.webp");background-size:500% 500%;background-position:50% 75%}
+.pdki[data-pdk-icon="star"], .pdki[data-pdk-icon="beta"], .pdki[data-pdk-icon="BETA"]{background-image:url("art/world-icons.webp");background-size:500% 500%;background-position:75% 75%}
+.pdki[data-pdk-icon="flag"]{background-image:url("art/world-icons.webp");background-size:500% 500%;background-position:100% 75%}
+.pdki[data-pdk-icon="parcel"]{background-image:url("art/world-icons.webp");background-size:500% 500%;background-position:0% 100%}
+.pdki[data-pdk-icon="tea"]{background-image:url("art/world-icons.webp");background-size:500% 500%;background-position:25% 100%}
+.pdki[data-pdk-icon="plant"]{background-image:url("art/world-icons.webp");background-size:500% 500%;background-position:50% 100%}
+.pdki[data-pdk-icon="chair"]{background-image:url("art/world-icons.webp");background-size:500% 500%;background-position:75% 100%}
+.pdki[data-pdk-icon="telescope"]{background-image:url("art/world-icons.webp");background-size:500% 500%;background-position:100% 100%}
+.pdki[data-pdk-icon="map"]{background-image:url("art/game-icons.png");background-size:300% 300%;background-position:0% 0%}
+.pdki[data-pdk-icon="quest"]{background-image:url("art/game-icons.png");background-size:300% 300%;background-position:50% 0%}
+.pdki[data-pdk-icon="wardrobe"]{background-image:url("art/game-icons.png");background-size:300% 300%;background-position:100% 0%}
+.pdki[data-pdk-icon="shop"]{background-image:url("art/game-icons.png");background-size:300% 300%;background-position:0% 50%}
+.pdki[data-pdk-icon="home"]{background-image:url("art/game-icons.png");background-size:300% 300%;background-position:50% 50%}
+.pdki[data-pdk-icon="pet"]{background-image:url("art/game-icons.png");background-size:300% 300%;background-position:100% 50%}
+.pdki[data-pdk-icon="social"]{background-image:url("art/game-icons.png");background-size:300% 300%;background-position:0% 100%}
+.pdki[data-pdk-icon="emotes"]{background-image:url("art/game-icons.png");background-size:300% 300%;background-position:50% 100%}
+.pdki[data-pdk-icon="games"]{background-image:url("art/game-icons.png");background-size:300% 300%;background-position:100% 100%}
+
+/* Size artwork to existing hit targets; preserve text and accessible control names. */
+.world-v3 .dock-icon .pdki{width:29px;height:29px}
+.world-v3 .dock-compose button .pdki{width:25px;height:25px}
+.world-v3 .hud-pill .pdki,.world-v3 .hud-mini .pdki{width:21px;height:21px}
+.world-v3 .hud-location .pdki{width:30px;height:30px}
+.world-v3 .quest-tracker-title .pdki,.world-v3 #story-guide .pdki{width:21px;height:21px}
+.world-v3 .pop-heading button .pdki,.world-v3 .close-dialog .pdki,.wb-heading .pdki{width:20px;height:20px}
+.world-v3 .item-icon.pdki{display:block;width:52px;height:52px;margin:0 auto 5px;border:0;border-radius:0;background-color:transparent;box-shadow:none;text-shadow:none}
+.world-v3 .interaction-icon.pdki{width:35px;height:35px;background-color:transparent!important;border:0;box-shadow:none}
+.world-v3 .interaction-arrow.pdki{width:17px;height:17px;background-color:transparent}
+.world-v3 .horizon-event .pdki,.world-v3 #next-hud .pdki{width:17px;height:17px;margin-right:4px}
+.rank-tag .pdki,.item-badge .pdki{width:13px;height:13px;margin-right:3px;vertical-align:-2px}
+.club-player-name>.pdki,.beta-player-name>.pdki{width:15px;height:15px;margin-right:3px}
+.navlinks .pdki{width:19px;height:19px;margin-right:3px;vertical-align:middle}
+.password-toggle::before{width:16px;height:16px;vertical-align:middle;border:0;border-radius:0;background:url("art/ui-icons.webp") 75% 100%/500% 500% no-repeat}
+.touch-direction .pdki{width:22px;height:22px}.touch-direction [data-step="-90,0"] .pdki{transform:rotate(180deg)}.touch-direction [data-step="0,-75"] .pdki{transform:rotate(-90deg)}.touch-direction [data-step="0,75"] .pdki{transform:rotate(90deg)}
+@media(max-width:980px){.world-v3 .dock-icon .pdki{width:25px;height:25px}}
+@media(max-width:750px){.world-v3 .dock-icon .pdki{width:23px;height:23px}.world-v3 .hud-mini .pdki,.world-v3 .hud-pill .pdki{width:17px;height:17px}.navlinks .pdki{width:16px;height:16px}}
+@media(max-width:420px){.world-v3 .hud-location .pdki{display:none}.world-v3 .dock-icon .pdki{width:21px;height:21px}.navlinks .pdki{display:none}}
+
+
+.club-mark.pdki,.club-mark .pdki{width:50px;height:50px;margin:0 auto}
+.world-v3 .lantern-card .pdki,.world-v3 .stellar-tile .pdki{width:clamp(25px,6vw,48px);height:clamp(25px,6vw,48px)}
+.world-v3 .rune-pattern .pdki,.world-v3 .parcel-symbol .pdki{width:36px;height:36px;margin:2px}
+.world-v3 .parcel-symbol{display:flex;justify-content:center;align-items:center;gap:6px}
+.world-v3 .stellar-tile>span:not(.pdki){font-size:12px}

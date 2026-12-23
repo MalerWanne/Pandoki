@@ -2,7 +2,7 @@
 set -Eeuo pipefail
 umask 077
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
-app="$(realpath "${1:-$HOME/Projekte/Pandoki/PandokiLive-beta26.2}")"
+app="$(realpath "${1:-$HOME/Projekte/Pandoki/PandokiLive-beta26.3}")"
 web="$(realpath "$HOME/public_html/pandoki.de")"
 public="$(realpath "$HOME/public_html")"
 [[ -d "$web" && "$web" == "$public/pandoki.de" && -f "$app/artisan" && -f "$app/.env" ]] || { echo "Ungültiger App- oder Webpfad"; exit 1; }
@@ -70,8 +70,8 @@ mv -f "$stage/index.php" "$web/index.php"
 rmdir "$stage"
 echo '[4/4] HTTPS-Liveprüfung'
 curl -fsS --max-time 20 "https://pandoki.de/?deploy=$(date +%s)" -o "$backup/home-check.html"
-grep -q 'Island Life 1.0.0-beta.26.2' "$backup/home-check.html"
-curl -fsS --max-time 20 "https://pandoki.de/pandoki/adventure.js?v=1.0.0-beta.26.2" -o "$backup/script-check.js"
+grep -q 'Island Life 1.0.0-beta.26.3' "$backup/home-check.html"
+curl -fsS --max-time 20 "https://pandoki.de/pandoki/adventure.js?v=1.0.0-beta.26.3" -o "$backup/script-check.js"
 grep -q 'submitTutorial' "$backup/script-check.js"
 rm -f "$backup/home-check.html" "$backup/script-check.js"
 trap - ERR

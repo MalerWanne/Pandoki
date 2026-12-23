@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Pandoki Beta 26.2 incremental update. All DB data stays in place.
+# Pandoki Beta 26.3 incremental update. All DB data stays in place.
 set -Eeuo pipefail
 umask 077
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
@@ -20,14 +20,14 @@ while IFS='|' read -r rel old new; do
   if [[ -f "$target" ]]; then
     actual="$(hashfile "$target")"
     [[ ",$old,$new," == *",$actual,"* ]] || { echo "Abbruch: Eigene Änderungen an $rel erkannt. Keine Datei überschrieben." >&2; exit 1; }
-  elif [[ "$old" != "-" ]]; then echo "Abbruch: $rel fehlt." >&2; exit 1; fi
+  elif [[ ",$old," != *",-,"* ]]; then echo "Abbruch: $rel fehlt." >&2; exit 1; fi
   srcs+=("$source"); dests+=("$target")
   if [[ "$rel" == public/pandoki/* ]]; then
     target="$web/${rel#public/}"
     if [[ -f "$target" ]]; then
       actual="$(hashfile "$target")"
       [[ ",$old,$new," == *",$actual,"* ]] || { echo "Abbruch: Öffentliche Datei wurde individuell geändert: $rel" >&2; exit 1; }
-    elif [[ "$old" != "-" ]]; then echo "Veröffentlichte Datei fehlt: $rel" >&2; exit 1; fi
+    elif [[ ",$old," != *",-,"* ]]; then echo "Veröffentlichte Datei fehlt: $rel" >&2; exit 1; fi
     srcs+=("$source"); dests+=("$target")
   fi
   if [[ "$rel" == *.php && "$rel" != *.blade.php ]]; then
@@ -36,7 +36,7 @@ while IFS='|' read -r rel old new; do
 done < "$here/manifest.txt"
 # Backup all touched files before changing anything. No .env access beyond existence.
 mkdir -p "$app/../backups"
-backup="$(mktemp -d "$app/../backups/beta26.2-XXXXXXXX")"
+backup="$(mktemp -d "$app/../backups/beta26.3-XXXXXXXX")"
 for i in "${!dests[@]}"; do
   if [[ -e "${dests[i]}" ]]; then cp -p "${dests[i]}" "$backup/$i"; fi
   printf '%s\t%s\n' "$i" "${dests[i]}" >> "$backup/files.tsv"
@@ -60,7 +60,7 @@ changed=1
 for i in "${!dests[@]}"; do
   target="${dests[i]}"
   mkdir -p "$(dirname "$target")"
-  stage="$(mktemp "$(dirname "$target")/.pandoki-26.2-XXXXXX")"
+  stage="$(mktemp "$(dirname "$target")/.pandoki-26.3-XXXXXX")"
   if [[ -f "$target" ]]; then cp -p "$target" "$stage"; else chmod 644 "$stage"; fi
   cat "${srcs[i]}" > "$stage"
   mv -f "$stage" "$target"
@@ -73,14 +73,19 @@ php artisan route:clear
 php artisan route:list --path=forgot-password
 php artisan route:list --path=admin/players
 # Verify actual HTTPS public assets against the packaged hashes.
-curl -fsS --max-time 25 "https://pandoki.de/pandoki/adventure.js?v=26.2-$(date +%s)" -o "$backup/check.js"
+curl -fsS --max-time 25 "https://pandoki.de/pandoki/adventure.js?v=26.3-$(date +%s)" -o "$backup/check.js"
 cmp "$backup/check.js" "$here/overlay/public/pandoki/adventure.js"
-curl -fsS --max-time 25 "https://pandoki.de/pandoki/pandoki.css?v=26.2-$(date +%s)" -o "$backup/check.css"
+curl -fsS --max-time 25 "https://pandoki.de/pandoki/pandoki.css?v=26.3-$(date +%s)" -o "$backup/check.css"
 cmp "$backup/check.css" "$here/overlay/public/pandoki/pandoki.css"
-curl -fsS --max-time 25 "https://pandoki.de/pandoki/auth-password.js?v=26.2-$(date +%s)" -o "$backup/check-auth.js"
+curl -fsS --max-time 25 "https://pandoki.de/pandoki/auth-password.js?v=26.3-$(date +%s)" -o "$backup/check-auth.js"
 cmp "$backup/check-auth.js" "$here/overlay/public/pandoki/auth-password.js"
-curl -fsS --max-time 25 "https://pandoki.de/?build=26.2-$(date +%s)" -o "$backup/check.html"
-grep -q 'Island Life 1.0.0-beta.26.2' "$backup/check.html"
+for rel in icons.js icons.css art/ui-icons.webp art/world-icons.webp; do
+  curl -fsS --max-time 25 "https://pandoki.de/pandoki/$rel?v=26.3-$(date +%s)" -o "$backup/icon-check"
+  cmp "$backup/icon-check" "$here/overlay/public/pandoki/$rel"
+done
+rm -f "$backup/icon-check"
+curl -fsS --max-time 25 "https://pandoki.de/?build=26.3-$(date +%s)" -o "$backup/check.html"
+grep -q 'Island Life 1.0.0-beta.26.3' "$backup/check.html"
 rm -f "$backup/check.js" "$backup/check.css" "$backup/check-auth.js" "$backup/check.html"
 changed=0
-echo 'Beta 26.2 aktualisiert. Anmeldung, Accounts, Datenbank und Einstellungen bleiben erhalten.'
+echo 'Beta 26.3 aktualisiert. Anmeldung, Accounts, Datenbank und Einstellungen bleiben erhalten.'
