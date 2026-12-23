@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <title>@yield('title') · Pandoki</title>
-<link rel="stylesheet" href="{{ asset('pandoki/pandoki.css') }}?v=1.0.0-beta.28">
+<link rel="stylesheet" href="{{ asset('pandoki/pandoki.css') }}?v=1.0.0-beta.29">
 @stack('styles')
 </head>
 <body class="@yield('body_class')">
@@ -34,7 +34,7 @@
   @endif
   @yield('content')
 </main>
-<footer class="portal-footer"><div class="shell foot"><span><strong>Pandoki</strong> · Ein unabhängiges Spieleprojekt</span><span>Island Life 1.0.0-beta.28</span></div></footer>
+<footer class="portal-footer"><div class="shell foot"><span><strong>Pandoki</strong> · Ein unabhängiges Spieleprojekt</span><span>Island Life 1.0.0-beta.29</span></div></footer>
 @stack('scripts')
 </body>
 </html>

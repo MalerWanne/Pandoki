@@ -2,8 +2,7 @@
    Drawing only; positions and rules still come from the server configuration. */
 window.PandokiObjects=options=>{
   'use strict';
-  const {base,calm,fx}=options,COLS=10,CELL=160;
-  const NAMES='crystal amethyst emerald orb rune moon shell pearl fish rod tea parcel mail scroll board telescope pinwheel flag torch sign boat cable train ferris carousel xylophone bloom moonflower herb sprout bamboo pail snowpanda ice snowballs castle driftwood feather reed ore star cloud fabric mirror stall gift fireflies mosaic ticket podium redlamp bubbles chime bread garland book crown door bench stonelamp mushroom ball campfire drum fountain bell chest tree'.split(' ');
+  const {base,calm,fx}=options,{NAMES,COLS,CELL}=window.PandokiIcons;
   // Things that hover. Everything else stands on the ground.
   const FLOAT=new Set(['crystal','amethyst','emerald','orb','moon','star','ice','feather','crown','fireflies','bubbles','redlamp','cloud','moonflower','book','ticket','fish','pearl','gift']);
   const LIGHT={crystal:'90,205,255',amethyst:'196,140,255',emerald:'90,255,180',orb:'255,214,110',moon:'185,208,255',star:'255,222,110',ice:'190,238,255',crown:'255,214,100',fireflies:'214,255,130',redlamp:'255,150,90',torch:'255,160,70',campfire:'255,150,60',stonelamp:'255,205,110',rune:'110,255,232',moonflower:'150,190,255',door:'160,225,255',pearl:'255,225,250',podium:'255,220,120',bubbles:'150,235,255',mosaic:'255,220,140'};
@@ -18,13 +17,13 @@ window.PandokiObjects=options=>{
     water_garden:'pail',ring_bell:'bell',enter_boutique:'sign',leave_boutique:'door',collect_shells:'shell',fish_dock:'rod',forest_bloom:'moonflower',forest_game:'book',mountain_view:'telescope',harbor_light:'stonelamp',visit_house:'door',leave_house:'door',cave_crystal:'crystal',fill_pail:'pail',plant_seed:'sprout',harvest_bamboo:'bamboo',light_glade:'redlamp',cafe_visit:'tea',cafe_delivery:'mushroom',notice_board:'board',town_rest:'bench',sandcastle:'castle',shore_splash:'ball',beach_rest:'ball',pick_mushroom:'mushroom',forest_shrine:'orb',forest_bridge:'bubbles',mountain_flag:'flag',telescope:'telescope',race_gate:'flag',harbor_package:'parcel',harbor_memory:'redlamp',mail_delivery:'mail',wind_chime:'chime',cave_polish:'amethyst',cave_torch:'torch',crystal_delivery:'gift',boutique_mirror:'mirror',boutique_counter:'stall',home_window:'star',home_design:'fabric',
     coral_pearl:'pearl',coral_bubbles:'bubbles',temple_mosaic:'mosaic',temple_gate:'door',frost_snow:'snowpanda',frost_lights:'stonelamp',sky_wind:'pinwheel',sky_view:'telescope',fair_ticket:'ticket',market_workshop:'sign',market_trade:'stall',club_tea:'tea',club_light:'redlamp',grotto_pool:'fountain',
   };
-  const RES={ore:'ore',gem:'emerald',paper:'scroll',moonstone:'moon',reed:'reed',feather:'feather',bamboo:'bamboo',herb:'herb',flower:'bloom',shell:'shell',fish:'fish',crystal:'crystal',snow:'ice'};
+  const RES={ore:'ore',gem:'emerald',paper:'scroll',moonstone:'moon',reed:'reed',feather:'feather',bamboo:'bamboo',herb:'herb',flower:'bloom',shell:'shell',fish:'fish',crystal:'crystal',snow:'ice',bread:'bread',snack:'cookie',fabric:'fabric'};
   const KIND={travel:'sign',panel:'board',ambient:'star',horizon:'chest'};
   const im=new Image();let ready=false,asleep=null;
   im.onload=()=>{
     // Colourless copy for things that are not available yet.
     asleep=document.createElement('canvas');asleep.width=im.naturalWidth;asleep.height=im.naturalHeight;const g=asleep.getContext('2d');g.drawImage(im,0,0);g.globalCompositeOperation='saturation';g.globalAlpha=.85;g.fillStyle='#808080';g.fillRect(0,0,asleep.width,asleep.height);g.globalCompositeOperation='destination-in';g.globalAlpha=1;g.drawImage(im,0,0);ready=true;
-  };im.src=new URL('art/objects.webp?v=28',base).href;
+  };im.src=new URL('art/objects.webp?v=29',base).href;
   const kicks=new Map(),alive=new Map();
   // Nudge neighbours apart so that things stay readable. Walking targets do not change.
   function arrange(list,fixed=[]){
@@ -55,5 +54,7 @@ window.PandokiObjects=options=>{
     }
     return {x,y:y-lift-size*.48,h:size};
   }
-  return {arrange,draw,kick,nameFor,resource,isReady:()=>ready};
+  /** A single picture, centred on x,y, for signs and hints. */
+  function stamp(ctx,name,x,y,size){const i=NAMES.indexOf(name);if(!ready||i<0)return false;ctx.drawImage(im,i%COLS*CELL,Math.floor(i/COLS)*CELL,CELL,CELL,x-size/2,y-size/2,size,size);return true;}
+  return {stamp,arrange,draw,kick,nameFor,resource,isReady:()=>ready};
 };

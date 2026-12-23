@@ -1,6 +1,6 @@
 # Pandoki – Island Life
 
-Eigenständiges Multiplayer-Browsergame für PHP/Laravel und MariaDB. Stand: **1.0.0-beta.28** (Entwicklungsvorschau).
+Eigenständiges Multiplayer-Browsergame für PHP/Laravel und MariaDB. Stand: **1.0.0-beta.29** (Entwicklungsvorschau).
 
 Das Repository enthält den kumulierten projektspezifischen Quellcode, eigene Spielgrafiken, Migrationen, Feature-Tests sowie Installations- und Update-Skripte. Laravel 13 und Fortify werden bei der Installation per Composer bereitgestellt; deren Framework-Abhängigkeiten sind nicht eingecheckt.
 
@@ -14,7 +14,7 @@ Das Repository enthält den kumulierten projektspezifischen Quellcode, eigene Sp
 - `overlay/tests/Feature/` – Laravel-Feature-Tests
 - `install-live.sh` – neue private Laravel-App installieren
 - `publish-live.sh` – gesicherter Live-Wechsel für pandoki.de
-- `update.sh` – gezieltes Update von Beta 26.1, 26.2 oder 27 auf Beta 28
+- `update.sh` – gezieltes Update von Beta 26.1 bis 28 auf Beta 29
 
 ## Installation
 
@@ -24,11 +24,16 @@ git clone https://github.com/MalerWanne/Pandoki.git
 cd Pandoki
 ```
 
-- **Bestehende Beta 26.1, 26.2 oder 27**: [Update-Anleitung](docs/Beta-28.md), `bash update.sh`.
+- **Bestehende Beta 26.1 bis 28**: [Update-Anleitung](docs/Beta-29.md), `bash update.sh`.
 - **Neuinstallation**: [Installationsanleitung](docs/Installation.md), `bash install-live.sh`.
 - Das öffentliche Verzeichnis darf nur statische Assets sowie den Einstiegspunkt enthalten. Die Laravel-App, Zugangsdaten, Datenbank und Backups müssen privat außerhalb des Webroots liegen.
 
 Der Import ist der zuletzt in ChatGPT erstellte Stand, kein Zugriff oder Abzug der laufenden Hetzner-Installation. Individuelle spätere Änderungen auf dem Webspace können abweichen. Die Feature-Tests müssen mit einer isolierten SQLite-Testdatenbank auf einem PHP-fähigen System ausgeführt werden. Kein automatischer Live-Deploy durch einen GitHub-Commit.
+
+## Änderungen Beta 29
+
+- Einheitlicher, neu gemalter Icon-Satz mit 98 Motiven für Welt, Leiste, Karte, Menüs und Minispiele
+- System-Emojis in der Oberfläche durch eigene Bilder ersetzt
 
 ## Änderungen Beta 28
 

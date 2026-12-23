@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Pandoki Beta 28 incremental update for Beta 26.1, 26.2 and 27. All DB data stays in place.
+# Pandoki Beta 29 incremental update for Beta 26.1, 26.2, 27 and 28. All DB data stays in place.
 set -Eeuo pipefail
 umask 077
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
@@ -36,7 +36,7 @@ while IFS='|' read -r rel old new; do
 done < "$here/manifest.txt"
 # Backup all touched files before changing anything. No .env access beyond existence.
 mkdir -p "$app/../backups"
-backup="$(mktemp -d "$app/../backups/beta28-XXXXXXXX")"
+backup="$(mktemp -d "$app/../backups/beta29-XXXXXXXX")"
 for i in "${!dests[@]}"; do
   if [[ -e "${dests[i]}" ]]; then cp -p "${dests[i]}" "$backup/$i"; fi
   printf '%s\t%s\n' "$i" "${dests[i]}" >> "$backup/files.tsv"
@@ -62,7 +62,7 @@ for i in "${!dests[@]}"; do
   dir="$(dirname "$target")"
   # New public folders (fonts) must stay readable for the web server despite umask 077.
   if [[ ! -d "$dir" ]]; then mkdir -p "$dir"; chmod 755 "$dir"; fi
-  stage="$(mktemp "$(dirname "$target")/.pandoki-28-XXXXXX")"
+  stage="$(mktemp "$(dirname "$target")/.pandoki-29-XXXXXX")"
   if [[ -f "$target" ]]; then cp -p "$target" "$stage"; else chmod 644 "$stage"; fi
   cat "${srcs[i]}" > "$stage"
   mv -f "$stage" "$target"
@@ -76,12 +76,12 @@ php artisan route:list --path=forgot-password
 php artisan route:list --path=admin/players
 # Verify actual HTTPS public assets against the packaged hashes.
 site="${PANDOKI_URL:-https://pandoki.de}"
-for file in adventure.js pandoki.css game.css effects.js objects.js auth-password.js art/frame.webp art/objects.webp fonts/fredoka.woff2; do
-  curl -fsS --max-time 25 "$site/pandoki/$file?v=28-$(date +%s)" -o "$backup/check.bin"
+for file in adventure.js pandoki.css game.css icons.js effects.js objects.js auth-password.js art/frame.webp art/objects.webp fonts/fredoka.woff2; do
+  curl -fsS --max-time 25 "$site/pandoki/$file?v=29-$(date +%s)" -o "$backup/check.bin"
   cmp "$backup/check.bin" "$here/overlay/public/pandoki/$file"
 done
-curl -fsS --max-time 25 "$site/?build=28-$(date +%s)" -o "$backup/check.html"
-grep -q 'Island Life 1.0.0-beta.28' "$backup/check.html"
+curl -fsS --max-time 25 "$site/?build=29-$(date +%s)" -o "$backup/check.html"
+grep -q 'Island Life 1.0.0-beta.29' "$backup/check.html"
 rm -f "$backup/check.bin" "$backup/check.html"
 changed=0
-echo 'Beta 28 aktualisiert. Anmeldung, Accounts, Datenbank und Einstellungen bleiben erhalten.'
+echo 'Beta 29 aktualisiert. Anmeldung, Accounts, Datenbank und Einstellungen bleiben erhalten.'

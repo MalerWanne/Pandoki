@@ -39,6 +39,15 @@ class PandokiIslandMapTest extends TestCase {
         foreach(config('adventure.life.nodes') as $node)$this->assertMatchesRegularExpression('/\b'.$node['resource'].':\'/',$source,$node['resource']);
         $this->assertFileExists(public_path('pandoki/art/objects.webp'));
     }
+    public function test_every_requested_icon_is_part_of_the_picture_set(): void {
+        $icons=file_get_contents(public_path('pandoki/icons.js'));$this->assertSame(1,preg_match("/NAMES='([a-z_ ]+)'/",$icons,$m));$names=explode(' ',$m[1]);
+        $this->assertSame([2000,2000],array_slice(getimagesize(public_path('pandoki/art/objects.webp')),0,2));$this->assertLessThanOrEqual(100,count($names));
+        preg_match_all("/SIGNS=\{(.*?)\};/s",$icons,$signs);preg_match_all("/:'([a-z_]+)'/",$signs[1][0],$used);
+        preg_match_all('/data-px="([a-z_]+)"/',file_get_contents(resource_path('views/world.blade.php')),$page);
+        $script=file_get_contents(public_path('pandoki/adventure.js'));preg_match_all('/\[\[([a-z_]+)\]\]/',$script,$direct);
+        preg_match_all("/_ART=\{(.*?)\};/s",$script,$maps);preg_match_all("/:'([a-z_]+)'/",implode(',',$maps[1]),$mapped);
+        $this->assertNotEmpty($mapped[1]);foreach([...$used[1],...$page[1],...$direct[1],...$mapped[1]] as $name)$this->assertContains($name,$names);
+    }
     public function test_locked_regions_stay_closed_on_the_server(): void {
         $this->travelTo(now('Europe/Berlin')->setTime(12,0));
         $a=$this->player('TagPanda');
@@ -47,7 +56,7 @@ class PandokiIslandMapTest extends TestCase {
     }
     public function test_game_page_keeps_every_control_inside_the_window(): void {
         $html=$this->actingAs($this->player('FensterPanda'))->get('/world')->assertOk()->getContent();
-        foreach(['pandoki/game.css','id="room-chat"','id="chat-form"','id="game-status"','id="first-steps"','id="next-hud"','id="spectate-exit"','data-panel="map"','data-panel="islandlife"','pandoki/effects.js','pandoki/objects.js','id="scene-title"','id="level-up"','id="effects-toggle"','id="arrows-toggle"'] as $part)
+        foreach(['pandoki/game.css','id="room-chat"','id="chat-form"','id="game-status"','id="first-steps"','id="next-hud"','id="spectate-exit"','data-panel="map"','data-panel="islandlife"','pandoki/icons.js','pandoki/effects.js','pandoki/objects.js','id="scene-title"','id="level-up"','id="effects-toggle"','id="arrows-toggle"'] as $part)
             $this->assertStringContainsString($part,$html);
         preg_match_all('/\sid="([^"]+)"/',$html,$ids);
         $this->assertSame($ids[1],array_values(array_unique($ids[1])));

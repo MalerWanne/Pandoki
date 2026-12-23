@@ -2,7 +2,7 @@
 @section('title','Pandoki-Insel')
 @section('body_class','game-page immersion-page')
 @push('styles')
-<link rel="stylesheet" href="{{ asset('pandoki/game.css') }}?v=1.0.0-beta.28">
+<link rel="stylesheet" href="{{ asset('pandoki/game.css') }}?v=1.0.0-beta.29">
 @endpush
 @section('content')
 <div class="island-session world-v2 world-v3" id="game-window" aria-label="Pandoki-Spiel">
@@ -16,18 +16,18 @@
  <div class="fx-veil" aria-hidden="true"></div>
 
   <header class="in-world-hud">
-   <div class="hud-location"><span class="game-illustration icon-map"></span><div><h1 id="world-name">Bambuslichtung</h1><p id="region-desc">Willkommen auf der Insel</p></div><button type="button" class="g-time" data-panel="islandlife" disabled title="Inselaktivitäten öffnen"><span id="next-hud">Inselzeit</span></button><b id="region-title" class="visually-hidden">Bambuslichtung</b></div>
+   <div class="hud-location"><span class="game-illustration" data-px="m_map"></span><div><h1 id="world-name">Bambuslichtung</h1><p id="region-desc">Willkommen auf der Insel</p></div><button type="button" class="g-time" data-panel="islandlife" disabled title="Inselaktivitäten öffnen"><span id="next-hud">Inselzeit</span></button><b id="region-title" class="visually-hidden">Bambuslichtung</b></div>
    <div class="hud-wallet">
     <div class="hud-player"><span id="my-name">{{ auth()->user()->name }}</span><div class="rank-tags" id="my-ranks">@foreach(\App\Support\PandokiRanks::tags(auth()->user()) as $tag)<span class="rank-tag rank-{{ strtolower($tag) }}">{{ $tag==='BETA'?'✦ BETA':$tag }}</span>@endforeach</div></div>
     <div class="hud-pill hud-level"><span>LV</span><strong id="level">{{ $profile->level }}</strong><span class="g-xp" title="Erfahrung bis zum nächsten Level"><i id="xp-fill"></i></span></div>
-    <div class="hud-pill hud-money"><span class="coin-medal" aria-hidden="true">✦</span><strong id="coins">{{ $profile->coins }}</strong></div>
-    <button class="hud-mini" id="discover-toggle" type="button" aria-controls="discover-panel" aria-expanded="false" title="Aktivitäten hier"><span>✦</span><small>Entdecken</small></button>
-    <button class="hud-mini square-control" id="settings-toggle" type="button" aria-controls="settings-panel" aria-expanded="false" aria-label="Spiel-Einstellungen" title="Einstellungen">⚙</button>
+    <div class="hud-pill hud-money"><span class="coin-medal" data-px="coin" aria-hidden="true"></span><strong id="coins">{{ $profile->coins }}</strong></div>
+    <button class="hud-mini" id="discover-toggle" type="button" aria-controls="discover-panel" aria-expanded="false" title="Aktivitäten hier"><span data-px="compass"></span><small>Entdecken</small></button>
+    <button class="hud-mini square-control" id="settings-toggle" type="button" aria-controls="settings-panel" aria-expanded="false" aria-label="Spiel-Einstellungen" title="Einstellungen"><span data-px="gear"></span></button>
    </div>
   </header>
 
   <aside class="story-tracker" id="story-tracker" hidden aria-label="Aktueller Auftrag">
-   <div><button id="story-book" class="quest-tracker-title" type="button" title="Questbuch öffnen"><span>✦</span> <strong id="tracked-title"></strong></button><p id="tracked-text"></p><small id="tracked-location"></small></div>
+   <div><button id="story-book" class="quest-tracker-title" type="button" title="Questbuch öffnen"><span data-px="star"></span> <strong id="tracked-title"></strong></button><p id="tracked-text"></p><small id="tracked-location"></small></div>
    <button id="story-guide" type="button" title="Zum nächsten Questziel" aria-label="Zum nächsten Questziel">➜</button>
   </aside>
   <div class="g-notices"><span id="next-notice" hidden role="status"></span><button type="button" class="menu-btn" id="spectate-exit" hidden>Beobachtung beenden</button>
@@ -83,8 +83,8 @@
    <div id="chat-log" class="chat-log" role="log" aria-live="polite" aria-label="Chatnachrichten" tabindex="0"><div class="chat-empty">Noch keine Nachrichten. Sag Hallo!</div></div>
    <div id="chat-picker" class="chat-picker inworld-popover" hidden></div>
    <div class="command-chat">
-    <button type="button" id="chat-emoji" class="g-chat-btn" title="Emoji auswählen" aria-label="Emoji auswählen" aria-expanded="false">☺</button>
-    <button type="button" id="chat-presets" class="g-chat-btn" title="Schnellnachrichten" aria-label="Schnellnachrichten" aria-expanded="false">❝</button>
+    <button type="button" id="chat-emoji" class="g-chat-btn" title="Emoji auswählen" aria-label="Emoji auswählen" aria-expanded="false"><span data-px="m_smile"></span></button>
+    <button type="button" id="chat-presets" class="g-chat-btn" title="Schnellnachrichten" aria-label="Schnellnachrichten" aria-expanded="false"><span data-px="bubble"></span></button>
     <form id="chat-form" class="dock-compose" autocomplete="off">
      <input id="chat-input" type="text" maxlength="140" placeholder="Schreib etwas …" aria-label="Chatnachricht" disabled><button type="submit" id="chat-send" aria-label="Nachricht senden" title="Senden" disabled>➤</button>
     </form>
@@ -98,7 +98,7 @@
    <nav class="game-command-bar" aria-label="Spielmenü">
     <div class="command-tools">
      @foreach(['wardrobe'=>'Panda','social'=>'Freunde','emotes'=>'Emotes','quest'=>'Quests','shop'=>'Shop','home'=>'Haus','pet'=>'Dokis','games'=>'Spiele','life'=>'Insel','map'=>'Karte'] as $key=>$name)
-      <button class="dock-icon @if($key==='map') dock-map @endif" data-panel="{{ $key }}" type="button" disabled title="{{ $name }}" aria-label="{{ $name }}"><span class="game-illustration icon-{{ $key }}" aria-hidden="true"></span><span class="dock-text">{{ $name }}</span></button>
+      <button class="dock-icon @if($key==='map') dock-map @endif" data-panel="{{ $key }}" type="button" disabled title="{{ $name }}" aria-label="{{ $name }}"><span class="game-illustration" data-px="{{ ['wardrobe'=>'m_panda','social'=>'m_friends','emotes'=>'m_smile','quest'=>'m_quest','shop'=>'m_shop','home'=>'m_home','pet'=>'m_doki','games'=>'m_games','life'=>'isle','map'=>'m_map'][$key] }}" aria-hidden="true"></span><span class="dock-text">{{ $name }}</span></button>
      @endforeach
     </div>
    </nav>
@@ -111,7 +111,8 @@
 <script type="application/json" id="chat-catalog">@json(['presets'=>config('pandoki_chat.presets'),'emoji'=>config('pandoki_chat.emoji')])</script>
 @endsection
 @push('scripts')
-<script src="{{ asset('pandoki/effects.js') }}?v=1.0.0-beta.28" defer></script>
-<script src="{{ asset('pandoki/objects.js') }}?v=1.0.0-beta.28" defer></script>
-<script src="{{ asset('pandoki/adventure.js') }}?v=1.0.0-beta.28" defer></script>
+<script src="{{ asset('pandoki/icons.js') }}?v=1.0.0-beta.29" defer></script>
+<script src="{{ asset('pandoki/effects.js') }}?v=1.0.0-beta.29" defer></script>
+<script src="{{ asset('pandoki/objects.js') }}?v=1.0.0-beta.29" defer></script>
+<script src="{{ asset('pandoki/adventure.js') }}?v=1.0.0-beta.29" defer></script>
 @endpush

@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const base = new URL('.', document.currentScript.src);
-  const W=960,H=600;
+  const W=960,H=600,signs=window.PandokiIcons;
   // Alpha-bound crops measured from the original, unmodified 1241×1267 sheet.
   // Align every pose by its soles instead of the nominal grid to remove sprite jitter.
   const FRAMES=[
@@ -143,7 +143,7 @@
     cam.x+=(x-cam.x)*t;cam.y+=(y-cam.y)*t;cam.ready=true;stage.style.left=Math.round(cam.x)+'px';stage.style.top=Math.round(cam.y)+'px';
   }
   const flash=s=>{$('panel-message').hidden=!s;$('panel-message').textContent=s||'';};
-  const h=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
+  const h=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)signs?signs.put(n,text):n.textContent=text;return n;};
   function button(label,fn,cls='menu-btn',disabled=false){const n=h('button',cls,label);n.type='button';n.disabled=disabled;n.addEventListener('click',async()=>{if(n.disabled)return;n.disabled=true;try{await fn();}catch(e){status(e.message);flash(e.message);}finally{n.disabled=disabled;}});return n;}
   function serial(fn){pending++;const result=queue.then(fn);queue=result.catch(()=>{});return result.finally(()=>{pending--});}
   async function api(endpoint,data={}){
@@ -196,8 +196,8 @@
     $('online-count').textContent=state.players.length+' sichtbar';
     if($('my-ranks')){$('my-ranks').replaceChildren(...rankNodes(state.me.tags||[]));}
     if($('my-name')){const tags=state.me.tags||[];$('my-name').textContent=rankPrefix(tags)+(state.me.name||canvas.dataset.name);$('my-name').className=tags.includes('CLUB')?'club-player-name':tags.includes('BETA')?'beta-player-name':'';}
-    const info=$('next-hud'),notice=$('next-notice'),exit=$('spectate-exit');if(info){const n=state.living.next||{};info.textContent=(n.night?'☾ Nacht':'☀ Tag')+' · '+(n.market_open?'Markt offen':'Markt geschlossen')+(state.me.region==='home'?' · '+(nextCfg.rooms?.[state.me.home_room||'hall']?.name||''):'');}if(notice){notice.hidden=!(state.living.next?.announcement||state.living.next?.warning);notice.textContent=state.living.next?.warning?'Team-Verwarnung: '+({spam:'Spam',harassment:'Belästigung',rule_violation:'Regelverstoß',support:'Support',other:'Sonstiges'}[state.living.next.warning]||'Bitte beachte die Inselregeln.'):state.living.next?.announcement||'';}if(exit)exit.hidden=!state.me.spectating;
-    renderTutorial();updateFieldHud();const ev=$('horizon-event'),e=state.living.horizon?.event;if(ev){ev.hidden=!e;ev.textContent=e?e.icon+' '+e.name:'';}
+    const info=$('next-hud'),notice=$('next-notice'),exit=$('spectate-exit');if(info){const n=state.living.next||{};signs.put(info,(n.night?'☾ Nacht':'☀ Tag')+' · '+(n.market_open?'Markt offen':'Markt geschlossen')+(state.me.region==='home'?' · '+(nextCfg.rooms?.[state.me.home_room||'hall']?.name||''):''));}if(notice){notice.hidden=!(state.living.next?.announcement||state.living.next?.warning);notice.textContent=state.living.next?.warning?'Team-Verwarnung: '+({spam:'Spam',harassment:'Belästigung',rule_violation:'Regelverstoß',support:'Support',other:'Sonstiges'}[state.living.next.warning]||'Bitte beachte die Inselregeln.'):state.living.next?.announcement||'';}if(exit)exit.hidden=!state.me.spectating;
+    renderTutorial();updateFieldHud();const ev=$('horizon-event'),e=state.living.horizon?.event;if(ev){ev.hidden=!e;signs.put(ev,e?e.icon+' '+e.name:'');}
   }
   function sceneSpec(){const r=regions[state.me.region]||regions.glade;if(state.me.region==='home'&&nextCfg.rooms)return nextCfg.rooms[state.me.home_room||'hall']||r;if(state.me.region==='festival'&&state.living.next?.season?.tile)return {...r,tile:state.living.next.season.tile};return r;}
   function regionInfo(){
@@ -484,11 +484,11 @@
       if(done){txt('✓',o.x,o.y-18,18,'#3c7041');continue;}
       if(o.step===2){rr(o.x-10,o.y-46,20,34,5,'#855a39');rr(o.x-7,o.y-40,14,23,4,'#e5bc66');}
       if(o.step===3){ellipse(o.x,o.y-20,13,13,'#537844');txt('◆',o.x,o.y-20,17,'#e9df9e');}
-      if(!on)txt(o.icon,o.x,o.y-4,14,'#5d6d42');
+      if(!on&&!things?.stamp(ctx,signs.nameOf(o.icon),o.x,o.y-10,24))txt(o.icon,o.x,o.y-4,14,'#5d6d42');
     }
     if(!target)return;const [x,y]=target;
     const f=.5+.5*Math.sin(now/220);ctx.save();ctx.strokeStyle='#ffef9f';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(x,y,25+f*7,12+f*2,0,0,Math.PI*2);ctx.stroke();ctx.restore();
-    const by=y-(t.step===1?132:63)-f*6;ellipse(x,by,19,19,'#34563b');ellipse(x,by,16,16,'#f3d16b');txt(task.icon,x,by,22,'#34563b',800);
+    const by=y-(t.step===1?132:63)-f*6;ellipse(x,by,19,19,'#34563b');ellipse(x,by,16,16,'#f3d16b');if(!things?.stamp(ctx,signs.nameOf(task.icon),x,by,30))txt(task.icon,x,by,22,'#34563b',800);
   }
   async function submitTutorial(step){
     if(tutorialBusy||state.me.region!=='tutorial'||state.living.tutorial?.step!==step)return;
@@ -552,7 +552,7 @@
     if(weather==='storm'||weather==='rain'||weather==='snow'){ctx.save();ctx.strokeStyle='#d5efff65';ctx.lineWidth=1.5;for(let i=0;i<42;i++){let x=(i*89+now*(weather==='rain'?.045:.009))%W,y=(i*73+now*(weather==='rain'?.25:.035))%H;if(weather==='snow')ellipse(x,y,2,2,'#fff8edb0');else{ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-6,y+14);ctx.stroke();}}ctx.restore();}
     if(weather==='breeze')for(let i=0;i<12;i++){const x=(i*97+now*.026)%W,y=110+i*37%380+Math.sin(now/600+i)*10;ellipse(x,y,3,1.7,'#ebdf9f9c');}
   }
-  function lifeNav(type){const n=menuGrid('region-list');if(nextCfg.rooms)n.append(button('Inselaktivitäten',()=>openPanel('islandlife'),'region-choice'));for(const [k,name] of [['life','Werkstatt'],['trade','Handel'],['community','Gemeinschaft'],['expedition','Album'],['mail','Wolkenpost'],['club','Club'],['horizon','Inselpass'],['fieldbook','Inselwerkstatt'],['garden','Garten'],['relay','Staffel'],['support','Hilfe']])n.append(button(name,()=>openPanel(k),'region-choice'+(k===type?' selected':'')));}
+  function lifeNav(type){const n=menuGrid('region-list');if(nextCfg.rooms)n.append(button('[[isle]]Inselaktivitäten',()=>openPanel('islandlife'),'region-choice'));for(const [k,name] of [['life','Werkstatt'],['trade','Handel'],['community','Gemeinschaft'],['expedition','Album'],['mail','Wolkenpost'],['club','Club'],['horizon','Inselpass'],['fieldbook','Inselwerkstatt'],['garden','Garten'],['relay','Staffel'],['support','Hilfe']])n.append(button('[['+NAV_ART[k]+']]'+name,()=>openPanel(k),'region-choice'+(k===type?' selected':'')));}
   function renderExpeditionPanel(type){
     const p=state.panel,e=p?.expeditions,cfg=catalog.expeditions;if(!e||!cfg){content.append(h('p','','Die Daten werden geladen.'));return;}lifeNav(type);
     const friends=(p.friends||[]).filter(f=>f.status==='accepted');
@@ -576,8 +576,8 @@
     const resources=lifeCfg.resources||{},jobs=lifeCfg.jobs||{};
     if(type==='life'){
       const today=row('Tagesgeschenk','10 Credits & 5 XP · '+l.streak+' aktive Tage in Folge');today.append(button(l.daily===l.today?'Heute abgeholt':'Abholen',()=>act('daily_claim'),'menu-btn',l.daily===l.today));content.append(today);
-      subheading('Dein Materialbeutel','Sammelpunkte sind auf der Welt und unter Entdecken sichtbar.');const bag=menuGrid('life-bag');for(const [k,r] of Object.entries(resources))bag.append(card(r.icon+' '+r.name,String(l.resources[k]||0)+' Stück'));
-      subheading('Deine Berufe','Sammeln und Herstellen bringen Berufserfahrung.');const jobGrid=menuGrid('life-bag');for(const [k,j] of Object.entries(jobs)){const xp=l.jobs[k]||0;const c=card(j.icon+' '+j.name,'Stufe '+(1+Math.floor(xp/20))+' · '+xp+' XP');c.append(bar(xp%20,20));jobGrid.append(c);}
+      subheading('Dein Materialbeutel','Sammelpunkte sind auf der Welt und unter Entdecken sichtbar.');const bag=menuGrid('life-bag');for(const [k,r] of Object.entries(resources))bag.append(card(r.name,String(l.resources[k]||0)+' Stück','[['+(things?.resource({resource:k})||'star')+']]'));
+      subheading('Deine Berufe','Sammeln und Herstellen bringen Berufserfahrung.');const jobGrid=menuGrid('life-bag');for(const [k,j] of Object.entries(jobs)){const xp=l.jobs[k]||0;const c=card(j.name,'Stufe '+(1+Math.floor(xp/20))+' · '+xp+' XP',j.icon);c.append(bar(xp%20,20));jobGrid.append(c);}
       subheading('Werkstatt','Stelle Snacks, Stoffe, Kleidung und Möbel her.');const recipes=menuGrid();for(const [k,r] of Object.entries(lifeCfg.recipes)){const cost=Object.entries(r.ingredients).map(([m,q])=>q+' '+resources[m].name+' ('+(l.resources[m]||0)+')').join(' · ');const c=card(r.name,cost+' · '+jobs[r.job].name+' '+r.requires+' XP');if(r.item)c.prepend(itemPicture(r.item));const can=(l.jobs[r.job]||0)>=r.requires&&Object.entries(r.ingredients).every(([m,q])=>(l.resources[m]||0)>=q)&&!(r.item&&owned(r.item));c.append(button(r.item&&owned(r.item)?'Im Besitz':'Herstellen',()=>act('craft',{recipe:k}),'menu-btn',!can));recipes.append(c);}
       subheading('Entdeckersammlung',Object.keys(l.collection||{}).length+' / '+Object.keys(lifeCfg.nodes).length+' Sammelstellen entdeckt');const collection=menuGrid('region-list');for(const [k,n] of Object.entries(lifeCfg.nodes))collection.append(button((l.collection[k]?'✓ ':'')+n.name,async()=>{if(state.me.region!==n.region)await travel(n.region);aimResource(k);},'region-choice',!canVisit(regions[n.region])));
       subheading('Erfolge & Titel');for(const [k,t] of Object.entries(lifeCfg.titles)){const progress=l.metrics[t.metric]||0,rr=row(t.name,progress+' / '+t.target);rr.append(bar(progress,t.target),button(l.title===k?'Aktiv':l.titles[k]?'Auswählen':'Freischalten',()=>act('title_claim',{title:k}),'menu-btn',l.title===k||progress<t.target));content.append(rr);}if(l.title)content.append(button('Titel ablegen',()=>act('title_clear')));return;
@@ -588,7 +588,7 @@
       subheading('Offene Angebote');for(const o of l.trades||[]){const ownOffer=Number(o.seller_id)===uid,c=row(resources[o.resource]?.name+' × '+o.amount,o.name+' · '+o.price+' Credits');c.append(button(ownOffer?'Zurückziehen':'Kaufen',()=>act(ownOffer?'trade_cancel':'trade_buy',{offer:o.id}),'menu-btn',!ownOffer&&p.coins<o.price));content.append(c);}if(!l.trades?.length)content.append(h('p','empty-message','Zurzeit gibt es keine Angebote.'));return;
     }
     if(type==='community'){
-      subheading('Inselgemeinschaften','Alle Pandas können kostenlos mitmachen. Erledige Weltaufgaben, sammle Materialien und spiele Minispiele.');const teamGrid=menuGrid();for(const [k,t] of Object.entries(lifeCfg.teams)){const c=card(t.icon+' '+t.name,l.team===k?'Deine Gemeinschaft':'Gemeinsam Ziele erreichen');c.append(button(l.team===k?'Mitglied':'Beitreten',()=>act('team_join',{team:k}),'menu-btn',l.team===k||l.team_day===l.today));teamGrid.append(c);}
+      subheading('Inselgemeinschaften','Alle Pandas können kostenlos mitmachen. Erledige Weltaufgaben, sammle Materialien und spiele Minispiele.');const teamGrid=menuGrid();for(const [k,t] of Object.entries(lifeCfg.teams)){const c=card(t.name,l.team===k?'Deine Gemeinschaft':'Gemeinsam Ziele erreichen',t.icon);c.append(button(l.team===k?'Mitglied':'Beitreten',()=>act('team_join',{team:k}),'menu-btn',l.team===k||l.team_day===l.today));teamGrid.append(c);}
       for(const [scope,title,c] of [['island','Inselfest · Gemeinschaftsziel',l.event],['team','Tagesziel deiner Gemeinschaft',l.group]]){if(!c)continue;const r=card(title,c.progress+' / '+c.target+' Beiträge · '+c.participants+' / '+c.minimum_players+' Pandas');r.append(bar(c.progress,c.target),h('p','','Dein Beitrag: '+c.mine+' · Belohnung: '+c.reward+' Credits'),button(c.claimed?'Abgeholt':'Belohnung abholen',()=>act('community_claim',{scope}),'menu-btn',!c.ready||c.claimed));content.append(r);}
       subheading('Heutige Inselhelfer','Beiträge aus unterschiedlichen Aktivitäten.');for(const [i,v] of (l.leaders||[]).entries())content.append(row((i+1)+'. '+v.name,v.points+' Beiträge'));return;
     }
@@ -607,7 +607,7 @@
     const live=state.living.horizon;if(!live)return;const r=state.me.region;
     if(['moon_temple','sanctuary','cloud_palace','sky'].includes(r))for(let i=0;i<18;i++)ellipse(45+(i*83%870)+Math.sin(now/1200+i)*10,90+(i*37%360),1.7,1.7,'#fff0a8aa');
     if(live.season==='winter'&&['town','glade','village'].includes(r))for(let i=0;i<22;i++)ellipse((i*93+Math.sin(now/1200+i)*16)%W,(i*61+now*.026)%H,1.4,1.4,'#fff9e4aa');
-    if(live.event?.region===r){ellipse(480,440,33+Math.sin(now/300)*4,12,'#ffe493a0');txt(live.event.icon,480,408,26,'#fff4ac');label(live.event.name,480,459,'#6e5327');}
+    if(live.event?.region===r){ellipse(480,440,33+Math.sin(now/300)*4,12,'#ffe493a0');if(!things?.stamp(ctx,signs.nameOf(live.event.icon),480,404+Math.sin(now/600)*4,58))txt(live.event.icon,480,408,26,'#fff4ac');label(live.event.name,480,459,'#6e5327');}
   }
   $('horizon-event')?.addEventListener('click',()=>openPanel('horizon'));
   function renderHorizonPanel(type){
@@ -617,7 +617,7 @@
     if(type==='horizon'){
       const hint=interactions[live.treasure_clue];
       subheading('Tägliche Entdeckungen','Fische fangen, geheime Verstecke besuchen und gemeinsame Feste erleben.');
-      if(hint){const c=card('Tagesschatz','Hinweis: '+regions[hint.region].name+' · '+hint.name+' · '+z.treasures+' Schätze gefunden','◆');c.append(button('Zum Gebiet',()=>travel(hint.region),'menu-btn',!canVisit(regions[hint.region])));if(state.me.region===hint.region)c.append(button('Zum Versteck',()=>{aimInteraction(live.treasure_clue);}));content.append(c);}
+      if(hint){const c=card('Tagesschatz','Hinweis: '+regions[hint.region].name+' · '+hint.name+' · '+z.treasures+' Schätze gefunden','[[chest]]');c.append(button('Zum Gebiet',()=>travel(hint.region),'menu-btn',!canVisit(regions[hint.region])));if(state.me.region===hint.region)c.append(button('Zum Versteck',()=>{aimInteraction(live.treasure_clue);}));content.append(c);}
       if(live.event){const e=live.event,r=card(e.name,e.message,e.icon);r.append(button('Zum Event',()=>travel(e.region)),button('Belohnung am Eventpunkt',()=>act('horizon_event_claim'),'menu-btn gold-button',e.claimed||state.me.region!==e.region||Math.hypot(state.me.x-480,state.me.y-440)>80));content.append(r);}
       subheading('Fischalbum',Object.keys(z.fish||{}).length+' / '+Object.keys(cfg.fish||{}).length+' Arten entdeckt');
       const n=menuGrid();for(const [k,f] of Object.entries(cfg.fish||{})){const count=z.fish?.[k]||0,c=card(count?f.name:'Unentdeckter Fisch',count?'Gefangen: '+count:'Halte an Gewässern Ausschau.','🐟');n.append(c);}
@@ -689,7 +689,7 @@
     if(['life','trade','community','club'].includes(type)){renderLifePanel(type);return;}
     if(type==='map'){renderMap();return;}
     if(type==='quest'){
-      const quick=menuGrid('region-list');quick.append(button('Abenteueralbum',()=>openPanel('expedition'),'region-choice'),button('Wolkenpost',()=>openPanel('mail'),'region-choice'));renderStoryBook();subheading('Insel-Erfolge','Zusätzliche tägliche Aufgaben und langfristige Erfolge.');
+      const quick=menuGrid('region-list');quick.append(button('[[books]]Abenteueralbum',()=>openPanel('expedition'),'region-choice'),button('[[letter]]Wolkenpost',()=>openPanel('mail'),'region-choice'));renderStoryBook();subheading('Insel-Erfolge','Zusätzliche tägliche Aufgaben und langfristige Erfolge.');
       const top=row('Level '+p.level+' · '+p.experience+' XP','Erfahrung bis zum nächsten Level');top.append(bar(p.experience%25,25),pill(String(p.coins)+' Münzen'));content.append(top);
       const n=menuGrid('quest-list');Object.entries(p.quests||{}).forEach(([key,q])=>{const r=row(q.name,q.description);const prog=h('div','quest-tracker');prog.append(bar(q.progress,q.target),h('small','',Math.min(q.progress,q.target)+' / '+q.target+' · '+q.coins+' Münzen / '+q.xp+' XP'));r.append(prog,button(q.claimed?'✓ Abgeschlossen':q.progress>=q.target?'Abholen':'Offen',()=>act('quest',{quest:key}),'menu-btn',q.claimed||q.progress<q.target));n.append(r);});
       const earned=Object.entries(p.quests||{}).filter(([k,q])=>q.claimed&&!q.daily);if(earned.length){subheading('Deine Abzeichen','Für einmalig abgeschlossene Aufgaben.');const trophies=menuGrid('region-list');earned.forEach(([k,q])=>trophies.append(pill('★ '+q.name)));}subheading('Aktuelles Fest',p.event.name+' · tägliche Belohnung am Laternenhafen.');
@@ -697,7 +697,7 @@
     }
     if(type==='wardrobe'){
       subheading('Fell- und Schalfarbe','Wähle jederzeit deinen Grundlook.');const n=menuGrid();
-      [['classic','Waldpanda','#4c7044'],['mint','Minzblatt','#50a797'],['sunset','Sonnenfell','#bc6c4b'],['night','Sternennacht','#7860ae']].forEach(([key,name,color])=>{const c=card(name,'Grundlook','◆');c.querySelector('.item-icon').style.color=color;c.append(button(state.me.style===key?'Aktiv':'Anziehen',()=>act('style',{style:key}),'menu-btn',state.me.style===key));n.append(c);});
+      [['classic','Waldpanda','#4c7044'],['mint','Minzblatt','#50a797'],['sunset','Sonnenfell','#bc6c4b'],['night','Sternennacht','#7860ae']].forEach(([key,name,color])=>{const c=card(name,'Grundlook','[[m_panda]]');c.querySelector('.item-icon').style.background=color;c.append(button(state.me.style===key?'Aktiv':'Anziehen',()=>act('style',{style:key}),'menu-btn',state.me.style===key));n.append(c);});
       subheading('Dein Inventar','Besessene Kleidung erscheint hier.');const inv=menuGrid();
       Object.entries(items).filter(([key,v])=>owned(key)&&v.type!=='furniture').forEach(([key,v])=>{const c=card(v.name,v.type==='hat'?'Kopfbedeckung':'Schal');c.prepend(itemPicture(key));const eq=p.equipped?.[v.type]===key;if(v.beta_only)c.append(pill('✦ BETA'));else if(v.club_only)c.append(pill('CLUB'));c.append(button(eq?'Ablegen':accessLocked(v)?'Exklusiv gesperrt':'Anziehen',()=>act('equip',{slot:v.type,item:eq?null:key}),'menu-btn',!eq&&accessLocked(v)));inv.append(c);});
       if(!inv.children.length)inv.append(h('p','empty-message','Du hast noch keine Kleidung gekauft.'));
@@ -770,19 +770,22 @@
     }
     if(type==='emotes'){
       subheading('Freundliche Grüße','Die vorgegebenen Nachrichten erscheinen kurz über deinem Panda.');const n=menuGrid('emote-grid');
-      Object.entries(emotes).forEach(([key,label])=>n.append(button(label,()=>sendEmote(key),'emote-choice',key==='star_dance'&&!clubActive())));return;
+      Object.entries(emotes).forEach(([key,label])=>n.append(button('[['+(EMOTE_ART[key]||'m_smile')+']]'+label,()=>sendEmote(key),'emote-choice',key==='star_dance'&&!clubActive())));return;
     }
     if(type==='games'){
       if(game){renderChallenge();return;}
       subheading('Insel-Minispiele','Bis zu fünf gewonnene Runden werden pro Tag mit Münzen und XP belohnt.');
-      const n=menuGrid();for(const [key,g] of Object.entries(games)){const c=card(g.name,regions[g.region].name+' · '+g.reward+' Münzen pro belohnter Runde',key==='fishing'?'◈':key==='memory'?'✦':'✿');c.append(h('p','',g.instruction),button(state.me.region===g.region?'Spielen ▶':'Zum Spielort',()=>state.me.region===g.region?startGame(key):travel(g.region),'menu-btn gold-button'));n.append(c);}return;
+      const n=menuGrid();for(const [key,g] of Object.entries(games)){const c=card(g.name,regions[g.region].name+' · '+g.reward+' Münzen pro belohnter Runde','[['+(GAME_ART[key]||'m_games')+']]');c.append(h('p','',g.instruction),button(state.me.region===g.region?'Spielen ▶':'Zum Spielort',()=>state.me.region===g.region?startGame(key):travel(g.region),'menu-btn gold-button'));n.append(c);}return;
     }
   }
   /* ---------- Interactive island map ---------- */
   // Junctions of the painted paths, in percent of island.png.
   const MAP_NODES={n1:[53,19],n2:[48,27],n3:[36,31],n4:[36,43],n5:[34,50],n6:[42,53],n7:[51,56],n8:[62,53],n9:[68,49],n10:[65,41],n11:[67,31],n12:[73,24],n13:[25,54],n14:[17,55],n15:[24,64],n16:[50,64],n17:[64,66],n18:[78,47],n19:[50,51]};
   const MAP_ROADS=['n1-n2','n2-n3','n3-n4','n4-n5','n5-n6','n6-n7','n7-n8','n8-n9','n9-n10','n10-n11','n11-n12','n5-n13','n13-n14','n14-n15','n7-n16','n8-n17','n9-n18','n7-n19'].map(v=>v.split('-'));
-  const MAP_ICONS={festival:'🎪',night_grove:'🌙',pet_school:'🐾',moon_temple:'🌕',cloud_palace:'🏰',cafe:'🍵',sanctuary:'🛡️',archive:'📚',observatory:'🔭',waterfall:'💧',poststation:'✉️',club_garden:'⭐',glade:'🎋',town:'🏮',beach:'🏖️',forest:'🍄',mountain:'🏔️',harbor:'⚓',village:'🏡',cave:'💎',coral:'🐚',temple:'🗿',frost:'❄️',sky:'☁️',fair:'🎡',market:'🧺',clubhouse:'👑',grotto:'🟢'};
+  const EMOTE_ART={sit:'bench',sleep:'moon',swim:'bubbles',star_dance:'star',swing:'chime',wave:'m_smile',heart:'heart',happy:'sun',thanks:'bloom',bye:'cloud',dance:'note',jump:'ball',follow:'paw',game:'m_games',help:'bubble'};
+  const NAV_ART={life:'tools',trade:'stall',community:'m_friends',expedition:'books',mail:'letter',club:'crown',horizon:'ticket',fieldbook:'compass',garden:'sprout',relay:'redlamp',support:'bubble'};
+  const GAME_ART={fishing:'rod',memory:'redlamp',fair_lights:'carousel',runes:'rune',starpath:'star',post_sort:'letter',treasure:'chest',race:'flag'};
+  const MAP_ICONS={festival:'[[garland]]',night_grove:'[[moon]]',pet_school:'[[paw]]',moon_temple:'[[orb]]',cloud_palace:'[[palace]]',cafe:'[[tea]]',sanctuary:'[[shield]]',archive:'[[books]]',observatory:'[[telescope]]',waterfall:'[[fountain]]',poststation:'[[letter]]',club_garden:'[[moonflower]]',glade:'[[bamboo]]',town:'[[redlamp]]',beach:'[[umbrella]]',forest:'[[mushroom]]',mountain:'[[mountain]]',harbor:'[[anchor]]',village:'[[m_home]]',cave:'[[amethyst]]',coral:'[[shell]]',temple:'[[rune]]',frost:'[[ice]]',sky:'[[cloud]]',fair:'[[ferris]]',market:'[[stall]]',clubhouse:'[[crown]]',grotto:'[[emerald]]'};
   const mapView={z:1,x:0,y:0,pick:null,quests:true,finds:true,games:true,friends:true};let mapUI=null;
   const calm=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   const mapParent=key=>({home:'village',boutique:'town'}[key]||key);
@@ -871,7 +874,7 @@
       const count=p?.map?.players?.[key]||0,lock=mapLock(key),b=n.querySelector('b'),tag=n.querySelector('em');b.textContent=count||'';b.hidden=!count;
       const quests=mapView.quests&&!lock?mapQuests(key):[],ready=quests.some(k=>storyStatus(k).status==='ready'),fresh=quests.some(k=>storyStatus(k).status==='available');
       const extra=quests.length?(ready?'?':fresh?'!':'➜'):mapView.friends&&mapFriends(key).length?'🐼':mapView.games&&regions[key].game&&!lock?'🎮':mapView.finds&&(regions[key].landmarks||[]).some(k=>!landmarks[k].album&&!state.claimed.has(k))&&!lock?'✦':'';
-      tag.textContent=lock?'🔒':extra;tag.className=quests.length&&!lock?(ready?'q-ready':'q-new'):'';tag.hidden=!tag.textContent;
+      signs.put(tag,lock?'🔒':extra);tag.className=quests.length&&!lock?(ready?'q-ready':'q-new'):'';tag.hidden=!lock&&!extra;
       n.classList.toggle('current',mapRegion()===key);n.classList.toggle('locked',!!lock);n.classList.toggle('unknown',!lock&&!!visited&&!visited.includes(key));n.setAttribute('aria-pressed',String(mapView.pick===key));
       n.setAttribute('aria-label',regions[key].name+(mapRegion()===key?', du bist hier':'')+(lock?', gesperrt':'')+(count?', '+count+(count===1?' Panda':' Pandas')+' hier':'')+(quests.length?', Auftrag':''));
     }
@@ -1116,7 +1119,7 @@
     }else if(game.game==='runes'){
       const symbols=['☀','☾','✿','✦'];subheading(g.name,'Präge dir die Reihenfolge ein und wiederhole sie. Runde '+game.round+' / 3.');
       const pattern=h('div','rune-pattern',game.showPattern?game.pattern.map(x=>symbols[x]).join('  '):Array(game.size||game.pattern.length).fill('·').join('  '));content.append(pattern,bar(game.index||0,game.size||game.pattern.length));
-      const grid=h('div','lantern-game');symbols.forEach((v,i)=>grid.append(button(v,()=>runeStep(i),'lantern-card rune-button',game.busy||game.showPattern)));content.append(grid);
+      const grid=h('div','lantern-game');symbols.forEach((v,i)=>grid.append(button(v,()=>runeStep(i),'lantern-card rune-button',game.busy||game.showPattern)));[...grid.children].forEach((b,i)=>b.setAttribute('aria-label',['Sonne','Mond','Blüte','Stern'][i]));content.append(grid);
     }else if(['memory','fair_lights'].includes(game.game)){
       subheading(g.name,'Finde die vier Paare. Du hast höchstens zwölf Versuche.');
       const counters=h('div','fishing-score');counters.append(pill('Paare '+game.matched.length/2+' / 4'),pill('Versuche '+game.pairs+' / 12'));content.append(counters);
@@ -1160,12 +1163,12 @@
   function furnitureAt(x,y){if(state.me.region!=='home')return null;return Object.keys(state.home).sort((a,b)=>a==='rug'?1:b==='rug'?-1:state.home[b].y-state.home[a].y).find(k=>{const p=state.home[k],g=furnitureGeometry(k,p);return g&&x>=g.x&&x<=g.x+g.w&&y>=g.y&&y<=g.y+g.h;});}
   function aimFurniture(key){const p=state.home[key];if(p&&aim(p.x,p.y)){state.furnitureTarget=key;closePopovers();}}
   function renderNearby(){const list=$('world-interaction-list');if(!list)return;list.replaceChildren();for(const p of fieldPoints())list.append(button('✦ '+p.name,()=>aimField(p),'world-interaction'));const mastery=catalog.expeditions?.mastery?.[state.me.region],seen=state.living.explored||[];if(mastery){const progress=mastery.objects.filter(k=>seen.includes(k)).length;list.append(button('✦ Gebietsabzeichen · '+progress+' / '+mastery.objects.length,()=>openPanel('expedition'),'world-interaction'));}
-    for(const [k,n] of localResources()){const b=button('',()=>aimResource(k),'world-interaction'),copy=h('span','interaction-copy');copy.append(h('strong','',n.name),h('small','','Sammeln · '+lifeCfg.jobs[n.job].name));b.append(h('span','interaction-icon',lifeCfg.resources[n.resource].icon),copy,h('span','interaction-arrow','›'));list.append(b);}
+    for(const [k,n] of localResources()){const b=button('',()=>aimResource(k),'world-interaction'),copy=h('span','interaction-copy');copy.append(h('strong','',n.name),h('small','','Sammeln · '+lifeCfg.jobs[n.job].name));b.append(h('span','interaction-icon','[['+(things?.resource(n)||'star')+']]'),copy,h('span','interaction-arrow','›'));list.append(b);}
     for(const n of localNpcs()){const [mark]=npcMark(n),b=button('',()=>aimNpc(n.key),'world-interaction quest-npc-row');const copy=h('span','interaction-copy');copy.append(h('strong','',n.name+' · '+n.role),h('small','',npcOfferKeys(n.key)[0]?storyQuests[npcOfferKeys(n.key)[0]].name:mark==='?'?'Belohnung abholen':'Mit Panda sprechen'));b.append(h('span','interaction-icon',mark),copy,h('span','interaction-arrow','›'));list.append(b);}
     for(const [key,o] of localObjects()){
       const done=state.completed.has(key)||(o.activity==='seasonal'&&(state.living.next?.marks||[]).includes(o.mark)),missing=(o.requires||[]).filter(k=>!state.completed.has(k));
       const b=button('',()=>{if(missing.length){status('Zuerst: '+missing.map(k=>interactions[k].name).join(', '));return;}aimInteraction(key);},'world-interaction'+(done?' interaction-complete':missing.length?' interaction-locked':''));
-      const icon=h('span','interaction-icon',o.icon),copy=h('span','interaction-copy');const detail=missing.length?'Zuerst: '+missing.map(k=>interactions[k].name).join(', '):done?'Heute erledigt · erneut ansehen':o.kind==='activity'?'+'+o.credits+' Credits · '+o.xp+' XP':o.kind==='travel'?'Betreten':o.kind==='ambient'?'Ausprobieren':'Menü öffnen';copy.append(h('strong','',o.name),h('small','',detail));b.append(icon,copy,h('span','interaction-arrow',done?'✓':'›'));list.append(b);
+      const icon=h('span','interaction-icon',things?'[['+things.nameFor(key,o)+']]':o.icon),copy=h('span','interaction-copy');const detail=missing.length?'Zuerst: '+missing.map(k=>interactions[k].name).join(', '):done?'Heute erledigt · erneut ansehen':o.kind==='activity'?'+'+o.credits+' Credits · '+o.xp+' XP':o.kind==='travel'?'Betreten':o.kind==='ambient'?'Ausprobieren':'Menü öffnen';copy.append(h('strong','',o.name),h('small','',detail));b.append(icon,copy,h('span','interaction-arrow',done?'✓':'›'));list.append(b);
     }
     if(state.me.region==='home')for(const key of Object.keys(state.home)){
       if(!items[key])continue;const b=button('',()=>aimFurniture(key),'world-interaction'),copy=h('span','interaction-copy');copy.append(h('strong','',items[key].name),h('small','','Benutzen'));b.append(h('span','interaction-icon',items[key].icon),copy,h('span','interaction-arrow','›'));list.append(b);
@@ -1235,7 +1238,7 @@
     const key=JSON.stringify(data.messages.map(m=>[m.id,m.name,m.tags,m.body]));if(chatKey===key)return;const nearBottom=log.scrollHeight-log.scrollTop-log.clientHeight<60;chatKey=key;log.replaceChildren();
     const newest=Math.max(0,...data.messages.map(m=>Number(m.id)||0));if(chatSeen===null||chatOpen)chatSeen=Math.max(chatSeen||0,newest);const unread=data.messages.filter(m=>Number(m.id)>chatSeen&&Number(m.sender_id)!==uid).length;$('chat-unread').hidden=!unread;$('chat-unread').textContent=String(unread);
     if(!data.messages.length)log.append(h('p','chat-empty','Noch keine Nachrichten. Sag Hallo!'));
-    for(const m of data.messages){const own=Number(m.sender_id)===uid,row=h('article','chat-message'+(own?' own-message':'')),head=h('div','chat-message-head'),name=h('strong',m.tags?.includes('CLUB')?'club-player-name':m.tags?.includes('BETA')?'beta-player-name':'',rankPrefix(m.tags||[])+m.name),tags=h('span','rank-tags');tags.append(...rankNodes(m.tags||[]));head.append(name,tags,h('time','',m.time));row.append(head,h('p','chat-body',m.body));
+    for(const m of data.messages){const own=Number(m.sender_id)===uid,row=h('article','chat-message'+(own?' own-message':'')),head=h('div','chat-message-head'),name=h('strong',m.tags?.includes('CLUB')?'club-player-name':m.tags?.includes('BETA')?'beta-player-name':'',rankPrefix(m.tags||[])+m.name),tags=h('span','rank-tags');tags.append(...rankNodes(m.tags||[]));head.append(name,tags,h('time','',m.time));row.append(head,Object.assign(h('p','chat-body'),{textContent:m.body}));
       if(!own){const b=button('Melden',()=>{reportId=m.id;$('chat-report-feedback').textContent='';closePopovers();showInline($('chat-report-dialog'));},'chat-report-link');row.append(b);}log.append(row);}
     if(nearBottom||Number(data.messages.at(-1)?.sender_id)===uid)log.scrollTop=log.scrollHeight;
   }
