@@ -205,9 +205,9 @@
 .map-world.glide{transition:transform .45s cubic-bezier(.3,.8,.3,1)}
 .map-world>img{display:block;width:100%;height:100%}
 .map-world .map-pin{position:absolute;transform:translate(-50%,-50%) scale(var(--iz));display:block;width:42px;height:42px;padding:0;border:0;background:none;color:var(--bark);cursor:pointer;z-index:3}
-.map-pin i{display:grid;place-items:center;width:100%;height:100%;border:3px solid var(--bark);border-radius:50%;background:radial-gradient(circle at 35% 28%,#fffbe6,#f4c863);font-style:normal;font-size:20px;box-shadow:0 3px 0 #2d180899;transition:transform .15s}
+.map-pin i{display:grid;place-items:center;width:100%;height:100%;border:3px solid var(--bark);border-radius:50%;background:#ffe9ae;font-style:normal;font-size:20px;box-shadow:0 3px 0 #2d180899;transition:transform .15s}
 .map-pin:hover i,.map-pin[aria-pressed=true] i{transform:scale(1.14)}
-.map-pin.current i{background:radial-gradient(circle at 35% 28%,#f4fac4,#a9bc33)}
+.map-pin.current i{background:#d3e07a}
 .map-pin[aria-pressed=true] i{box-shadow:0 0 0 4px #ffd95c,0 0 18px #ffe37e}
 .map-pin.unknown i{border-style:dashed}
 .map-pin.locked i{background:#d9d2c0;filter:saturate(.35)}
@@ -314,17 +314,17 @@
 @media(prefers-reduced-motion:reduce){#game-window #adventure-stage.scene-in,#game-window .fx-medal,#game-window .fx-rays,#game-window .level-up strong{animation:none}#game-window .scene-title.play,#game-window .fx-reward{animation-timing-function:steps(1)}}
 
 /* Beta 29: one painted icon set for menus, map and mini games */
-.px{display:inline-block;flex:none;width:1.5em;height:1.5em;margin:-.3em .06em;vertical-align:-.08em;background:url('art/objects.webp?v=29') var(--px)/1000% 1000% no-repeat;filter:drop-shadow(0 1px 1px #3a200a66)}
-#game-window .game-illustration.px{background:url('art/objects.webp?v=29') var(--px)/1000% 1000% no-repeat;filter:drop-shadow(0 2px 2px #2a160799)}
+.px{display:inline-block;flex:none;width:1.5em;height:1.5em;margin:-.3em .06em;vertical-align:-.08em;background:url('art/objects.webp?v=30') var(--px)/1000% 1000% no-repeat;filter:drop-shadow(0 1px 1px #3a200a66)}
+#game-window .game-illustration.px{background:url('art/objects.webp?v=30') var(--px)/1000% 1000% no-repeat;filter:drop-shadow(0 2px 2px #2a160799)}
 #game-window .dock-icon .game-illustration.px{width:52px;height:52px;margin:-5px -3px -3px}
-#game-window .coin-medal.px{width:32px;height:32px;margin:-4px -2px -4px -6px;border:0;border-radius:0;background:url('art/objects.webp?v=29') var(--px)/1000% 1000% no-repeat}
+#game-window .coin-medal.px{width:32px;height:32px;margin:-4px -2px -4px -6px;border:0;border-radius:0;background:url('art/objects.webp?v=30') var(--px)/1000% 1000% no-repeat}
 #game-window .hud-mini .px{width:27px;height:27px;margin:-4px -2px -4px -4px}
 #game-window .square-control .px{width:30px;height:30px;margin:0}
 #game-window .g-chat-btn .px{width:29px;height:29px;margin:-2px}
 #game-window .quest-tracker-title .px{width:24px;height:24px;margin:-4px 0 -4px -3px}
-#game-window .item-icon{width:62px;height:62px;border:2px solid #cfa24b;border-radius:16px;background:radial-gradient(circle at 38% 28%,#fffdf0,#ffe9b0 62%,#f3cd7c);box-shadow:inset 0 -3px 0 #d9a84555,0 2px 0 #b98a3a66;font-size:30px}
+#game-window .item-icon{width:62px;height:62px;border:2px solid #cfa24b;border-radius:16px;background:#fff1c9;font-size:30px}
 #game-window .item-icon .px{width:54px;height:54px;margin:0}
-#game-window .interaction-icon{width:42px;height:42px;background:radial-gradient(circle at 38% 28%,#fffdf0,#ffe6a6)}
+#game-window .interaction-icon{width:42px;height:42px;background:#fff1c9}
 #game-window .interaction-icon .px{width:37px;height:37px;margin:0}
 .map-pin i .px{width:35px;height:35px;margin:0}
 .map-pin em .px{width:22px;height:22px;margin:-2px}
@@ -336,7 +336,7 @@
 #game-window .stellar-tile .px{width:34px;height:34px;margin:-6px 0;vertical-align:middle}
 #game-window .parcel-symbol .px{width:104px;height:104px;margin:0}
 #game-window .quest-state-symbol .px{width:22px;height:22px;margin:0}
-#game-window .fx-coin{border:0;border-radius:0;width:30px;height:30px;background:url('art/objects.webp?v=29') 66.666% 77.777%/1000% 1000% no-repeat;box-shadow:none;filter:drop-shadow(0 0 7px #ffd75c)}
+#game-window .fx-coin{border:0;border-radius:0;width:30px;height:30px;background:url('art/objects.webp?v=30') 66.666% 77.777%/1000% 1000% no-repeat;box-shadow:none;filter:drop-shadow(0 0 7px #ffd75c)}
 @media(max-width:760px){#game-window .dock-icon .game-illustration.px{width:42px;height:42px;margin:-3px 0 -2px}#game-window .item-icon{width:54px;height:54px}#game-window .item-icon .px{width:46px;height:46px}}
 #game-window .region-choice .px,#game-window .emote-choice .px{width:29px;height:29px;margin:-7px 5px -7px -5px;vertical-align:middle}
 @media(max-width:760px){#game-window .g-time{font-size:11.5px;padding-left:7px;padding-right:8px}#game-window .g-time .px{width:17px;height:17px;margin:-3px 0}}

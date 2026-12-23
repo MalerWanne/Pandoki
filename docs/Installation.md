@@ -1,4 +1,4 @@
-# Pandoki – Island Life 1.0.0-beta.29
+# Pandoki – Island Life 1.0.0-beta.30
 ## Hetzner-Webspace / https://pandoki.de
 
 Dieses **kumulative Installationspaket** enthält den eigenen Pandoki-Spielcode, alle bisherigen

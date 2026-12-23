@@ -23,7 +23,7 @@ window.PandokiObjects=options=>{
   im.onload=()=>{
     // Colourless copy for things that are not available yet.
     asleep=document.createElement('canvas');asleep.width=im.naturalWidth;asleep.height=im.naturalHeight;const g=asleep.getContext('2d');g.drawImage(im,0,0);g.globalCompositeOperation='saturation';g.globalAlpha=.85;g.fillStyle='#808080';g.fillRect(0,0,asleep.width,asleep.height);g.globalCompositeOperation='destination-in';g.globalAlpha=1;g.drawImage(im,0,0);ready=true;
-  };im.src=new URL('art/objects.webp?v=29',base).href;
+  };im.src=new URL('art/objects.webp?v=30',base).href;
   const kicks=new Map(),alive=new Map();
   // Nudge neighbours apart so that things stay readable. Walking targets do not change.
   function arrange(list,fixed=[]){
