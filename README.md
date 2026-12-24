@@ -1,6 +1,6 @@
 # Pandoki – Island Life
 
-Eigenständiges Multiplayer-Browsergame für PHP/Laravel und MariaDB. Stand: **1.0.0-beta.26.3** (Entwicklungsvorschau).
+Eigenständiges Multiplayer-Browsergame für PHP/Laravel und MariaDB. Stand: **1.0.0-beta.26.4** (Entwicklungsvorschau).
 
 Das Repository enthält den kumulierten projektspezifischen Quellcode, eigene Spielgrafiken, Migrationen, Feature-Tests sowie Installations- und Update-Skripte. Laravel 13 und Fortify werden bei der Installation per Composer bereitgestellt; deren Framework-Abhängigkeiten sind nicht eingecheckt.
 
@@ -14,7 +14,7 @@ Das Repository enthält den kumulierten projektspezifischen Quellcode, eigene Sp
 - `overlay/tests/Feature/` – Laravel-Feature-Tests
 - `install-live.sh` – neue private Laravel-App installieren
 - `publish-live.sh` – gesicherter Live-Wechsel für pandoki.de
-- `update.sh` – gezieltes Update von Beta 26.1 oder 26.2 auf Beta 26.3
+- `update.sh` – gezieltes Update von Beta 26.1, 26.2 oder 26.3 auf Beta 26.4
 
 ## Installation
 
@@ -24,11 +24,18 @@ git clone https://github.com/MalerWanne/Pandoki.git
 cd Pandoki
 ```
 
-- **Bestehende Beta 26.1 / 26.2**: [Update-Anleitung](docs/Beta-26.3.md), `bash update.sh`.
+- **Bestehende Beta 26.1 / 26.2 / 26.3**: [Update-Anleitung](docs/Beta-26.4.md), `bash update.sh`.
 - **Neuinstallation**: [Installationsanleitung](docs/Installation.md), `bash install-live.sh`.
 - Das öffentliche Verzeichnis darf nur statische Assets sowie den Einstiegspunkt enthalten. Die Laravel-App, Zugangsdaten, Datenbank und Backups müssen privat außerhalb des Webroots liegen.
 
 Der Import ist der zuletzt in ChatGPT erstellte Stand, kein Zugriff oder Abzug der laufenden Hetzner-Installation. Individuelle spätere Änderungen auf dem Webspace können abweichen. Die Feature-Tests müssen mit einer isolierten SQLite-Testdatenbank auf einem PHP-fähigen System ausgeführt werden. Kein automatischer Live-Deploy durch einen GitHub-Commit.
+
+## Änderungen Beta 26.4
+
+- Individuelle handgemalte Inventar-Icons für alle 323 Katalogeinträge: 155 Grundmotive einschließlich zwölf Kleidungsmodelle in 15 Farben.
+- Eigene Grafiken für alle 42 Dokis, 39 Schals, 22 Mützen, 19 Möbel, 16 Materialien, 4 Doki-Zubehörteile und Team-Medaillenflügel.
+- Zuordnung über unveränderte Katalogschlüssel, gleiche Preis-/Club-/Beta- und Teamregeln. Neue Atlanten in WebP, alte Spielfiguren und Platzierungsgrafiken unverändert.
+- [Grafikvorschau und Installation](docs/Beta-26.4.md).
 
 ## Änderungen Beta 26.3
 

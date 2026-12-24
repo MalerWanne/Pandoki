@@ -86,3 +86,13 @@
 .world-v3 .rune-pattern .pdki,.world-v3 .parcel-symbol .pdki{width:36px;height:36px;margin:2px}
 .world-v3 .parcel-symbol{display:flex;justify-content:center;align-items:center;gap:6px}
 .world-v3 .stellar-tile>span:not(.pdki){font-size:12px}
+
+/* Inventory artwork: no generic symbol circles, square transparent tiles, native responsive hit areas. */
+.inventory-art{display:block;flex-shrink:0;background-color:transparent;background-repeat:no-repeat;filter:drop-shadow(0 2px 3px #896b4133)}
+.world-v3 .item-icon.inventory-art{width:62px;height:62px;max-width:100%;margin:0 auto 6px;border:0;border-radius:0;background-color:transparent;box-shadow:none}
+.world-v3 .interaction-icon.inventory-art{width:38px;height:38px;border:0;background-color:transparent!important;box-shadow:none}
+.trade-material-icon.inventory-art{width:40px;height:40px}
+.world-v3 .pet-picture.inventory-art{max-width:150px;aspect-ratio:1}
+.world-v3 .fashion-grid .item-picture.inventory-art{width:104px;height:104px;max-width:100%;aspect-ratio:1}
+.world-v3 .worn-items .item-picture.inventory-art{width:53px;height:53px}
+@media(max-width:600px){.world-v3 .fashion-grid .item-picture.inventory-art{width:84px;height:84px}.world-v3 .item-icon.inventory-art{width:51px;height:51px}.world-v3 .pet-picture.inventory-art{max-width:108px}}
