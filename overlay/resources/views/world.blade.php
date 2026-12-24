@@ -2,7 +2,7 @@
 @section('title','Pandoki-Insel')
 @section('body_class','game-page immersion-page')
 @push('styles')
-<link rel="stylesheet" href="{{ asset('pandoki/game.css') }}?v=1.0.0-beta.30">
+<link rel="stylesheet" href="{{ asset('pandoki/game.css') }}?v=1.0.0-beta.31">
 @endpush
 @section('content')
 <div class="island-session world-v2 world-v3" id="game-window" aria-label="Pandoki-Spiel">
@@ -28,7 +28,7 @@
 
   <aside class="story-tracker" id="story-tracker" hidden aria-label="Aktueller Auftrag">
    <div><button id="story-book" class="quest-tracker-title" type="button" title="Questbuch öffnen"><span data-px="star"></span> <strong id="tracked-title"></strong></button><p id="tracked-text"></p><small id="tracked-location"></small></div>
-   <button id="story-guide" type="button" title="Zum nächsten Questziel" aria-label="Zum nächsten Questziel">➜</button>
+   <button id="story-guide" type="button" title="Zum nächsten Questziel" aria-label="Zum nächsten Questziel"><span data-px="arrow"></span></button>
   </aside>
   <div class="g-notices"><span id="next-notice" hidden role="status"></span><button type="button" class="menu-btn" id="spectate-exit" hidden>Beobachtung beenden</button>
   <button class="horizon-event" id="horizon-event" hidden type="button" title="Aktuelles Team-Event"></button></div>
@@ -47,11 +47,11 @@
    <a class="exit-world" href="{{ route('worlds') }}">Welt verlassen</a>
   </div>
   <section class="inworld-popover discover-popover" id="discover-panel" hidden aria-labelledby="discover-title">
-   <div class="pop-heading"><div><h2 id="discover-title">In der Nähe</h2><p>Klicke auf ein Ziel, um hinzugehen.</p></div><button id="discover-close" type="button" aria-label="Schließen">×</button></div>
+   <div class="pop-heading"><div><h2 id="discover-title">In der Nähe</h2><p>Klicke auf ein Ziel, um hinzugehen.</p></div><button id="discover-close" type="button" aria-label="Schließen"><span data-px="close"></span></button></div>
    <div id="world-interaction-list" class="world-interaction-list"></div>
   </section>
   <section id="world-bubble" class="world-bubble" role="region" aria-labelledby="world-bubble-title" hidden>
-    <header class="wb-heading"><strong id="world-bubble-title"></strong><button id="world-bubble-close" type="button" aria-label="Gespräch schließen">×</button></header>
+    <header class="wb-heading"><strong id="world-bubble-title"></strong><button id="world-bubble-close" type="button" aria-label="Gespräch schließen"><span data-px="close"></span></button></header>
     <div id="world-bubble-body" class="wb-body"></div>
   </section>
   <div id="game-dialogue" class="guide adventure-guide" hidden role="region" aria-label="Dialog">
@@ -65,12 +65,12 @@
 
   <div class="panel-shade" id="panel-shade" hidden></div>
   <dialog id="adventure-dialog" class="game-dialog adventure-dialog inworld-dialog" aria-labelledby="panel-title">
-   <header class="dialog-heading"><div><small id="panel-subtitle">Pandoki</small><h2 id="panel-title">Inselkarte</h2></div><button type="button" class="close-dialog" id="panel-close" aria-label="Menü schließen">×</button></header>
+   <header class="dialog-heading"><div><small id="panel-subtitle">Pandoki</small><h2 id="panel-title">Inselkarte</h2></div><button type="button" class="close-dialog" id="panel-close" aria-label="Menü schließen"><span data-px="close"></span></button></header>
    <div class="panel-flash" id="panel-message" role="status" hidden></div>
    <div id="panel-content" class="adventure-content"></div>
   </dialog>
   <dialog id="chat-report-dialog" class="game-dialog chat-report-dialog inworld-dialog" aria-labelledby="chat-report-title">
-   <header class="dialog-heading"><h2 id="chat-report-title">Nachricht melden</h2><button class="close-dialog" id="report-close" type="button" aria-label="Schließen">×</button></header>
+   <header class="dialog-heading"><h2 id="chat-report-title">Nachricht melden</h2><button class="close-dialog" id="report-close" type="button" aria-label="Schließen"><span data-px="close"></span></button></header>
    <form id="chat-report-form" class="chat-report-form"><p>Wähle einen Meldegrund. Das Team prüft die Nachricht.</p><select id="chat-report-reason" aria-label="Meldegrund"><option value="harassment">Belästigung oder Beleidigung</option><option value="personal">Persönliche Daten / Kontaktversuch</option><option value="spam">Spam</option><option value="other">Sonstiges</option></select><button class="menu-btn" type="submit">Meldung senden</button><p id="chat-report-feedback" role="status"></p></form>
   </dialog>
  <section id="first-steps" class="first-steps" hidden aria-labelledby="first-steps-title">
@@ -86,7 +86,7 @@
     <button type="button" id="chat-emoji" class="g-chat-btn" title="Emoji auswählen" aria-label="Emoji auswählen" aria-expanded="false"><span data-px="m_smile"></span></button>
     <button type="button" id="chat-presets" class="g-chat-btn" title="Schnellnachrichten" aria-label="Schnellnachrichten" aria-expanded="false"><span data-px="bubble"></span></button>
     <form id="chat-form" class="dock-compose" autocomplete="off">
-     <input id="chat-input" type="text" maxlength="140" placeholder="Schreib etwas …" aria-label="Chatnachricht" disabled><button type="submit" id="chat-send" aria-label="Nachricht senden" title="Senden" disabled>➤</button>
+     <input id="chat-input" type="text" maxlength="140" placeholder="Schreib etwas …" aria-label="Chatnachricht" disabled><button type="submit" id="chat-send" aria-label="Nachricht senden" title="Senden" disabled><span data-px="send"></span></button>
     </form>
    </div>
    <p id="chat-feedback" class="chat-feedback" role="status">Lade den Raumchat …</p>
@@ -111,8 +111,8 @@
 <script type="application/json" id="chat-catalog">@json(['presets'=>config('pandoki_chat.presets'),'emoji'=>config('pandoki_chat.emoji')])</script>
 @endsection
 @push('scripts')
-<script src="{{ asset('pandoki/icons.js') }}?v=1.0.0-beta.30" defer></script>
-<script src="{{ asset('pandoki/effects.js') }}?v=1.0.0-beta.30" defer></script>
-<script src="{{ asset('pandoki/objects.js') }}?v=1.0.0-beta.30" defer></script>
-<script src="{{ asset('pandoki/adventure.js') }}?v=1.0.0-beta.30" defer></script>
+<script src="{{ asset('pandoki/icons.js') }}?v=1.0.0-beta.31" defer></script>
+<script src="{{ asset('pandoki/effects.js') }}?v=1.0.0-beta.31" defer></script>
+<script src="{{ asset('pandoki/objects.js') }}?v=1.0.0-beta.31" defer></script>
+<script src="{{ asset('pandoki/adventure.js') }}?v=1.0.0-beta.31" defer></script>
 @endpush

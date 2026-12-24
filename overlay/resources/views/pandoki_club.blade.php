@@ -2,7 +2,7 @@
 @section('title','Pandoki Club')
 @section('content')
 <section class="club-hero">
- <div class="club-mark">♛</div><h1>Pandoki Club</h1>
+ <div class="club-mark"><span class="pdki" data-pdk-icon="medal" aria-hidden="true"></span></div><h1>Pandoki Club</h1>
  <p>Goldene Namen, eigene Club-Abenteuer und besondere Einrichtung – die normale Abenteuerwelt bleibt kostenlos.</p>
  @if($club['active'])<p><strong>Aktiv:</strong> {{ $club['lifetime']?'Lebenslang':$club['expires_at'] }} · {{ $club['source']==='preview'?'Vorschau':'Testmitgliedschaft' }}</p>@endif
  <a class="button small" href="{{ route('worlds') }}">Zur Spielwelt</a>

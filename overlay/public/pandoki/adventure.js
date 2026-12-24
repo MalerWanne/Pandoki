@@ -349,7 +349,7 @@
   function aimNpc(key){const n=localNpcs().find(v=>v.key===key);if(key==='tutorial_lumo'){guideTutorial();return;}if(n?.region===state.me.region&&aim(n.x,n.y)){hideDialogue();state.npcTarget=key;closePopovers();if(dialog.open)dialog.close();}}
   function npcMark(n){if(n.key==='tutorial_lumo')return [state.living.tutorial?.step===1?'!':'·','#d7a645'];const own=Object.entries(storyQuests).filter(([,q])=>q.npc===n.key).map(([key])=>storyStatus(key).status);
     if(own.includes('ready'))return ['?', '#68a65d'];if(own.includes('available'))return ['!', '#e6ab41'];if(own.includes('active'))return ['…','#629e9b'];return ['·','#72876b'];}
-  function drawNpcMark(n){const now=performance.now(), [glyph,col]=npcMark(n),y=n.y-125;if(fx)fx.badge(ctx,n.x,y,glyph==='·'?8:15,glyph,col,now,{active:['!','?','★'].includes(glyph),dim:glyph==='·'});else{ellipse(n.x,y,13,13,col);txt(glyph,n.x,y,20,'#fff8df',700);}}
+  function drawNpcMark(n){const now=performance.now(), [glyph,col]=npcMark(n),y=n.y-125,sign={'!':'questmark','?':'gift','…':'quick','★':'star'}[glyph];if(sign&&things?.isReady()){fx?.halo(ctx,n.x,y,34,'255,226,120',.5);things.stamp(ctx,sign,n.x,y+(quiet?0:Math.sin(now/420)*3),glyph==='…'?34:42);}else if(fx)fx.badge(ctx,n.x,y,glyph==='·'?8:15,glyph,col,now,{active:['!','?','★'].includes(glyph),dim:glyph==='·'});else{ellipse(n.x,y,13,13,col);txt(glyph,n.x,y,20,'#fff8df',700);}}
   function scene(now){
     const dt=Math.min(.07,(now-frameLast)/1000);frameLast=now;
     const reg=regions[state.me.region],spec=sceneSpec(),im=images.get(spec.art);if(!im||!skins){requestAnimationFrame(scene);return;}
@@ -481,7 +481,7 @@
     for(const o of all){
       const on=o.step===t.step,done=o.step<t.step;
       ellipse(o.x,o.y,22,10,done?'#d8ecc690':on?'#ffe9a8d0':'#e5e9d47a');
-      if(done){txt('✓',o.x,o.y-18,18,'#3c7041');continue;}
+      if(done){if(!things?.stamp(ctx,'check',o.x,o.y-18,26))txt('✓',o.x,o.y-18,18,'#3c7041');continue;}
       if(o.step===2){rr(o.x-10,o.y-46,20,34,5,'#855a39');rr(o.x-7,o.y-40,14,23,4,'#e5bc66');}
       if(o.step===3){ellipse(o.x,o.y-20,13,13,'#537844');txt('◆',o.x,o.y-20,17,'#e9df9e');}
       if(!on&&!things?.stamp(ctx,signs.nameOf(o.icon),o.x,o.y-10,24))txt(o.icon,o.x,o.y-4,14,'#5d6d42');
@@ -851,12 +851,12 @@
   }
   function mapCard(key){
     const r=regions[key],p=state.panel,here=mapRegion()===key,lock=mapLock(key),n=h('div','map-card');
-    const pic=mapThumb(r),close=button('×',()=>{mapView.pick=null;mapUpdate();},'g-close');close.setAttribute('aria-label','Infokarte schließen');pic.append(h('h3','',r.name),close);n.append(pic);
+    const pic=mapThumb(r),close=button('[[close]]',()=>{mapView.pick=null;mapUpdate();},'g-close');close.setAttribute('aria-label','Infokarte schließen');pic.append(h('h3','',r.name),close);n.append(pic);
     const body=h('div','map-info');n.append(body);body.append(h('p','',r.description));
     if(lock){body.append(h('p','map-lock','🔒 '+lock));if(r.club_only&&!clubActive())body.append(button('Mehr zum Club',()=>openPanel('club'),'map-link'));else if(r.story_unlock&&['available','active','ready'].includes(storyStatus(r.story_unlock).status))body.append(button('➜ Auftrag verfolgen',()=>guideStory(r.story_unlock),'map-link'));return n;}
     const count=p?.map?.players?.[key]||0,mastery=catalog.expeditions?.mastery?.[key],seen=state.living.explored||[];
     const facts=h('div','map-facts');facts.append(h('span','',count===0?'Gerade niemand hier':count===1?'1 Panda hier':count+' Pandas hier'));if(mastery)facts.append(h('span','','Gebietsabzeichen: '+mastery.objects.filter(k=>seen.includes(k)).length+' von '+mastery.objects.length));body.append(facts);
-    for(const k of mapQuests(key)){const s=storyStatus(k).status;body.append(button((s==='ready'?'? ':s==='available'?'! ':'➜ ')+storyQuests[k].name,()=>voyage(key,()=>guideStory(k)),'map-link map-quest'));}
+    for(const k of mapQuests(key)){const s=storyStatus(k).status;body.append(button((s==='ready'?'[[gift]] ':s==='available'?'[[questmark]] ':'➜ ')+storyQuests[k].name,()=>voyage(key,()=>guideStory(k)),'map-link map-quest'));}
     for(const f of mapFriends(key))body.append(button('🐼 Zu '+f.name+' gehen',()=>voyage(key,()=>act('join_friend',{target:f.id})),'map-link'));
     for(const k of r.landmarks||[]){const v=landmarks[k],done=state.claimed.has(k);
       if(v.album&&!done){body.append(h('small','map-clue','Verborgener Fund: '+v.clue));continue;}
@@ -892,7 +892,7 @@
     [[2],[13],[86]].forEach(([y],i)=>{const c=h('span','map-cloud');c.setAttribute('aria-hidden','true');c.style.top=y+'%';c.style.left=i*41+'%';world.append(c);u.clouds.push(c);});
     const tools=h('div','map-tools'),tool=(label,title,fn)=>{const b=button(label,fn,'g-round');b.title=title;b.setAttribute('aria-label',title);tools.append(b);};
     tool('+','Vergrößern',()=>{mapGlide(true);mapZoom(1.45);});tool('−','Verkleinern',()=>{mapGlide(true);mapZoom(1/1.45);});tool('◎','Zu mir',()=>mapSelect(mapRegion()));
-    const chips=h('div','map-chips');for(const [k,label] of [['quests','! Aufträge'],['friends','🐼 Freunde'],['games','🎮 Minispiele'],['finds','✦ Fundorte']]){const b=button(label,()=>{mapView[k]=!mapView[k];b.setAttribute('aria-pressed',String(mapView[k]));mapUpdate();},'');b.setAttribute('aria-pressed',String(mapView[k]));chips.append(b);}
+    const chips=h('div','map-chips');for(const [k,label] of [['quests','[[questmark]]Aufträge'],['friends','🐼 Freunde'],['games','🎮 Minispiele'],['finds','✦ Fundorte']]){const b=button(label,()=>{mapView[k]=!mapView[k];b.setAttribute('aria-pressed',String(mapView[k]));mapUpdate();},'');b.setAttribute('aria-pressed',String(mapView[k]));chips.append(b);}
     const head=h('div','map-bar');head.append(chips,u.sum);box.append(tools);const wrap=h('div','map-wrap');wrap.append(box,u.card);content.append(head,wrap);
     // Drag, wheel and pinch
     const touch=new Map();let moved=0,gap=0;
@@ -953,7 +953,7 @@
   function storyCard(key,showNpc){
     const q=storyQuests[key],s=storyStatus(key),n=npcs[q.npc],dest=stepDestination(q,s);
     const c=h('article','story-card '+s.status),head=h('div','story-card-head');
-    head.append(h('span','quest-state-symbol',s.status==='ready'?'?':s.status==='done'?'✓':s.status==='available'?'!':s.status==='locked'?'🔒':'…'),h('h3','',q.name));c.append(head);
+    head.append(h('span','quest-state-symbol',s.status==='ready'?'[[gift]]':s.status==='done'?'✓':s.status==='available'?'[[questmark]]':s.status==='locked'?'🔒':'[[quick]]'),h('h3','',q.name));c.append(head);
     c.append(h('small','story-source',(q.chapter?'Kapitel '+q.chapter+' · ':'Nebenabenteuer · ')+n.name+' · '+regions[n.region].name));
     if(q.club_only)c.append(pill('♛ Club-Abenteuer'));if(s.status==='locked'){c.append(h('p','',q.club_only&&!clubActive()?'Für diesen Auftrag benötigst du die Clubmitgliedschaft.':'Dieser Auftrag wird später freigeschaltet.'));if(q.after)c.append(h('small','story-source','Zuerst abschließen: '+storyQuests[q.after]?.name));return c;}
     c.append(h('p','',s.status==='done'?q.finish:q.description));
@@ -1178,7 +1178,7 @@
   canvas.addEventListener('pointerleave',()=>{placementPreview=null;hoverObject=null;hoverPoint=null;fx?.point(null);if($('world-tooltip'))$('world-tooltip').hidden=true;});
   const worldEffects=[],rankColors={CLUB:'#9b7332',OWNER:'#9c640e',ADMIN:'#a53542',DEV:'#295c9d',GM:'#6941ad',GA:'#187974',HELP:'#397345',BETA:'#7045ab',PREM:'#a04975'};
   function rankPrefix(tags){return (tags.includes('CLUB')?'♛ ':'')+(tags.includes('BETA')?'✦ ':'');}
-  function rankNodes(tags){return tags.filter(t=>Object.hasOwn(rankColors,t)).map(t=>h('span','rank-tag rank-'+t.toLowerCase(),t==='BETA'?'✦ BETA':t));}
+  function rankNodes(tags){return tags.filter(t=>Object.hasOwn(rankColors,t)).map(t=>h('span','rank-tag rank-'+t.toLowerCase(),({OWNER:'[[medal]]',CLUB:'[[medal]]',PREM:'[[medal]]',ADMIN:'[[shield]]',GM:'[[shield]]',GA:'[[shield]]',DEV:'[[gear]]',HELP:'[[heart]]',BETA:'[[star]]'}[t]||'')+t));}
   function rankLabel(p,x,y,own){const tags=(p.tags||[]).filter(t=>Object.hasOwn(rankColors,t));ctx.font='600 13px Fredoka,system-ui,sans-serif';const club=tags.includes('CLUB'),beta=tags.includes('BETA'),name=rankPrefix(tags)+String(p.name||'').slice(0,20),nw=ctx.measureText(name).width+16;const widths=tags.map(t=>t.length*6+11+(t==='BETA'?10:0)),total=nw+widths.reduce((a,b)=>a+b+3,0);let px=x-total/2;
     rr(px,y-10,nw,21,8,club?'#35443df5':beta?'#38235aee':'#fff9e6ef');txt(name,px+nw/2,y,13,club?'#ffe3a0':beta?'#eedcff':own?'#376840':'#29412d');px+=nw+3;tags.forEach((t,i)=>{rr(px,y-9,widths[i],19,6,rankColors[t]);txt(t==='BETA'?'✦ BETA':t,px+widths[i]/2,y,10,'#fff',800);px+=widths[i]+3;});}
   function chatBubble(body,x,y){if(labelQueue){talkQueue.push([body,x,y]);return;}const lines=[''];for(let word of String(body).split(/\s+/)){while(word){const now=lines.at(-1),room=Array.from(now).length+Array.from(word).length+(now?1:0);if(room<=25){lines[lines.length-1]+=(now?' ':'')+word;word='';}else if(now)lines.push('');else{const c=Array.from(word);lines[lines.length-1]=c.splice(0,25).join('');word=c.join('');}}}if(lines.length>2){lines.length=2;lines[1]+=' …';}ctx.font='700 13px Fredoka,system-ui,sans-serif';const width=Math.min(220,Math.max(52,...lines.map(s=>ctx.measureText(s).width+20)));x=clamp(x,width/2+6,W-width/2-6);const height=lines.length*18+12;rr(x-width/2,y-height+10,width,height,10,'#fffdf4f7');lines.forEach((s,i)=>txt(s,x,y-height+25+i*18,13,'#273b31',600));}

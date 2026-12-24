@@ -41,7 +41,7 @@ class PandokiIslandMapTest extends TestCase {
     }
     public function test_every_requested_icon_is_part_of_the_picture_set(): void {
         $icons=file_get_contents(public_path('pandoki/icons.js'));$this->assertSame(1,preg_match("/NAMES='([a-z_ ]+)'/",$icons,$m));$names=explode(' ',$m[1]);
-        $this->assertSame([2000,2000],array_slice(getimagesize(public_path('pandoki/art/objects.webp')),0,2));$this->assertLessThanOrEqual(100,count($names));
+        $this->assertSame([2000,2400],array_slice(getimagesize(public_path('pandoki/art/objects.webp')),0,2));$this->assertLessThanOrEqual(120,count($names));
         preg_match_all("/SIGNS=\{(.*?)\};/s",$icons,$signs);preg_match_all("/:'([a-z_]+)'/",$signs[1][0],$used);
         preg_match_all('/data-px="([a-z_]+)"/',file_get_contents(resource_path('views/world.blade.php')),$page);
         $script=file_get_contents(public_path('pandoki/adventure.js'));preg_match_all('/\[\[([a-z_]+)\]\]/',$script,$direct);
