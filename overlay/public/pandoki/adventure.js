@@ -1067,11 +1067,13 @@
   async function boot(){
     if(nextCfg.rooms){const [clothing]=await Promise.all([art('next-clothes.png'),art('next-doki.png')]);gearAtlas=cleanGearAtlas(clothing);gearAtlasURL=typeof window!=='undefined'&&typeof gearAtlas.toBlob==='function'&&typeof URL.createObjectURL==='function'?await new Promise(resolve=>{gearAtlas.toBlob(b=>{try{resolve(URL.createObjectURL(b));}catch{resolve(gearAtlas.toDataURL('image/png'));}},'image/png');}):gearAtlas.toDataURL('image/png');}if(fieldCfg.stations)await art('living-props.png').catch(()=>{});if(pets.doki16_0)await art('living-doki.png');
     const sheet=await art('panda-walk.png');if(sheet.naturalWidth!==1241||sheet.naturalHeight!==1267)throw Error('Das Panda-Spriteblatt ist beschädigt.');
-    const [idle,hatSheet,hatIcons,clothingIcons,petArt,furnitureArt]=await Promise.all([
-      art('panda-idle.png'),art('hats-fitted.png'),art('inventory-hats.webp'),art('inventory-clothes.webp'),art('pets.png'),art('furniture-fitted.png')
+    const directionFiles=window.PandokiWardrobe.spriteFiles();
+    const [idle,petArt,furnitureArt,directionImages]=await Promise.all([
+      art('panda-idle.png'),art('pets.png'),art('furniture-fitted.png'),
+      Promise.all(directionFiles.map(async file=>[file,await art(file)]))
     ]);
     petSheet=petArt;furnitureSheet=furnitureArt;
-    window.PandokiWardrobe.configure({icons:window.PandokiInventoryIcons,images:{'inventory-hats.webp':hatIcons,'inventory-clothes.webp':clothingIcons},items,walkSheet:sheet,idleSheet:idle,walkFrames:FRAMES,standingFrames:IDLE_FRAMES,hatSheet});
+    window.PandokiWardrobe.configure({icons:window.PandokiInventoryIcons,images:Object.fromEntries(directionImages),items,walkSheet:sheet,idleSheet:idle,walkFrames:FRAMES,standingFrames:IDLE_FRAMES});
     wardrobeReady=true;
     if(catalog.expeditions)extraPetSheet=await art('expedition-pets.png');
     if(pets.starfox)horizonPetSheet=await art('horizon-doki.png');

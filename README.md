@@ -1,6 +1,6 @@
 # Pandoki – Island Life
 
-Eigenständiges Multiplayer-Browsergame für PHP/Laravel und MariaDB. Stand: **1.0.0-beta.26.5** (Entwicklungsvorschau).
+Eigenständiges Multiplayer-Browsergame für PHP/Laravel und MariaDB. Stand: **1.0.0-beta.26.6** (Entwicklungsvorschau).
 
 Das Repository enthält den kumulierten projektspezifischen Quellcode, eigene Spielgrafiken, Migrationen, Feature-Tests sowie Installations- und Update-Skripte. Laravel 13 und Fortify werden bei der Installation per Composer bereitgestellt; deren Framework-Abhängigkeiten sind nicht eingecheckt.
 
@@ -14,7 +14,7 @@ Das Repository enthält den kumulierten projektspezifischen Quellcode, eigene Sp
 - `overlay/tests/Feature/` – Laravel-Feature-Tests
 - `install-live.sh` – neue private Laravel-App installieren
 - `publish-live.sh` – gesicherter Live-Wechsel für pandoki.de
-- `update.sh` – gezieltes Update von Beta 26.1 bis 26.4 auf Beta 26.5
+- `update.sh` – gezieltes Update von Beta 26.1 bis 26.5 auf Beta 26.6
 
 ## Installation
 
@@ -24,11 +24,18 @@ git clone https://github.com/MalerWanne/Pandoki.git
 cd Pandoki
 ```
 
-- **Bestehende Beta 26.1 bis 26.4**: [Update-Anleitung](docs/Beta-26.5.md), `bash update.sh`.
+- **Bestehende Beta 26.1 bis 26.5**: [Update-Anleitung](docs/Beta-26.6.md), `bash update.sh`.
 - **Neuinstallation**: [Installationsanleitung](docs/Installation.md), `bash install-live.sh`.
 - Das öffentliche Verzeichnis darf nur statische Assets sowie den Einstiegspunkt enthalten. Die Laravel-App, Zugangsdaten, Datenbank und Backups müssen privat außerhalb des Webroots liegen.
 
 Der Import ist der zuletzt in ChatGPT erstellte Stand, kein Zugriff oder Abzug der laufenden Hetzner-Installation. Individuelle spätere Änderungen auf dem Webspace können abweichen. Die Feature-Tests müssen mit einer isolierten SQLite-Testdatenbank auf einem PHP-fähigen System ausgeführt werden. Kein automatischer Live-Deploy durch einen GitHub-Commit.
+
+## Änderungen Beta 26.6 – Directional Wardrobe
+
+- 74 individuelle Ausrüstungsgrundmodelle mit je vier separat gezeichneten Ansichten (296 im Renderer verwendete Richtungs-Sprites).
+- 180 farblich variierte Kleidungsstücke, 22 Hüte, 39 individuelle tragbare Schals und die Team-Medaillenflügel nutzen die Ansichten direkt in der Spielwelt.
+- Eigene Schuh-Einzelsprites pro Richtung, separate Fußanker, Rückansichten von Jacken, Taschen, Flügeln und Brillen mit passender Schichtung.
+- [Alle Sprite-Atlanten, Renderprüfung und Hetzner-Update](docs/Beta-26.6.md).
 
 ## Änderungen Beta 26.5
 

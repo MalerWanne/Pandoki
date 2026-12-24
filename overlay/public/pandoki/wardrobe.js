@@ -18,34 +18,23 @@
   const offsets=[0,-.045,.045,0];
   const atlasCache=new Map(), looks=new Map(), masks=new Map();
   const TONES={classic:null,mint:162,sunset:12,night:263,scarf_amber:28,scarf_ocean:185,scarf_rose:340,scarf_fest:48};
-  const hatRects=[[[38,81,300,256],[378,80,321,254],[739,81,329,253]],[[30,416,304,269],[375,415,325,263],[730,415,338,267]],[[35,752,307,275],[370,750,330,268],[731,748,330,267]],[[41,1107,290,262],[377,1108,318,258],[732,1108,320,262]]];
-  let registry=null, sheets={}, itemData={}, walk=null,idle=null,frames=null,idleFrames=null,directionalHats=null;
+  // Sprite sheets: independent front/left/right/back paintings, one row per model.
+  // Twelve wearable families reuse the same four views for their 15 colorways.
+  const sprites={"hat_leaf":["wardrobe-hats-1.webp",0,6],"hat_star":["wardrobe-hats-1.webp",1,6],"hat_moon":["wardrobe-hats-1.webp",2,6],"hat_explorer":["wardrobe-hats-1.webp",3,6],"hat_blue":["wardrobe-hats-1.webp",4,6],"hat_mint":["wardrobe-hats-1.webp",5,6],"hat_free_16_0":["wardrobe-hats-2.webp",0,6],"hat_free_16_1":["wardrobe-hats-2.webp",1,6],"hat_free_16_2":["wardrobe-hats-2.webp",2,6],"hat_free_16_3":["wardrobe-hats-2.webp",3,6],"club_month_hat":["wardrobe-hats-2.webp",4,6],"hat_club_16_0":["wardrobe-hats-2.webp",5,6],"hat_club_16_1":["wardrobe-hats-3.webp",0,6],"hat_club_16_2":["wardrobe-hats-3.webp",1,6],"hat_club_16_3":["wardrobe-hats-3.webp",2,6],"hat_royal":["wardrobe-hats-3.webp",3,6],"hat_celestial":["wardrobe-hats-3.webp",4,6],"hat_blossom":["wardrobe-hats-3.webp",5,6],"hat_beta_16_0":["wardrobe-hats-4.webp",0,5],"hat_beta_16_1":["wardrobe-hats-4.webp",1,5],"hat_beta_16_2":["wardrobe-hats-4.webp",2,5],"hat_beta_16_3":["wardrobe-hats-4.webp",3,5],"team_wings":["wardrobe-hats-4.webp",4,5],"fest_winter":["wardrobe-scarves-1.webp",0,6],"fest_spooky":["wardrobe-scarves-1.webp",1,6],"fest_spring":["wardrobe-scarves-1.webp",2,6],"fest_summer":["wardrobe-scarves-1.webp",3,6],"fest_birthday":["wardrobe-scarves-1.webp",4,6],"fest_newyear":["wardrobe-scarves-1.webp",5,6],"fest_lantern":["wardrobe-scarves-2.webp",0,6],"scarf_free_16_4":["wardrobe-scarves-2.webp",1,6],"scarf_free_16_5":["wardrobe-scarves-2.webp",2,6],"scarf_free_16_6":["wardrobe-scarves-2.webp",3,6],"scarf_free_16_7":["wardrobe-scarves-2.webp",4,6],"scarf_album_aurora":["wardrobe-scarves-2.webp",5,6],"scarf_album_moss":["wardrobe-scarves-3.webp",0,6],"scarf_album_comet":["wardrobe-scarves-3.webp",1,6],"scarf_dew":["wardrobe-scarves-3.webp",2,6],"scarf_comet":["wardrobe-scarves-3.webp",3,6],"scarf_post":["wardrobe-scarves-3.webp",4,6],"scarf_amber":["wardrobe-scarves-3.webp",5,6],"scarf_ocean":["wardrobe-scarves-4.webp",0,6],"scarf_rose":["wardrobe-scarves-4.webp",1,6],"scarf_fest":["wardrobe-scarves-4.webp",2,6],"scarf_sky":["wardrobe-scarves-4.webp",3,6],"scarf_lavender":["wardrobe-scarves-4.webp",4,6],"scarf_copper":["wardrobe-scarves-4.webp",5,6],"scarf_club_16_4":["wardrobe-scarves-5.webp",0,6],"scarf_club_16_5":["wardrobe-scarves-5.webp",1,6],"scarf_club_16_6":["wardrobe-scarves-5.webp",2,6],"scarf_club_16_7":["wardrobe-scarves-5.webp",3,6],"scarf_palace":["wardrobe-scarves-5.webp",4,6],"scarf_club_evening":["wardrobe-scarves-5.webp",5,6],"scarf_club_garden":["wardrobe-scarves-6.webp",0,6],"scarf_club_album":["wardrobe-scarves-6.webp",1,6],"scarf_gold":["wardrobe-scarves-6.webp",2,6],"scarf_emerald":["wardrobe-scarves-6.webp",3,6],"scarf_royal":["wardrobe-scarves-6.webp",4,6],"scarf_beta_16_4":["wardrobe-scarves-6.webp",5,6],"scarf_beta_16_5":["wardrobe-scarves-7.webp",0,3],"scarf_beta_16_6":["wardrobe-scarves-7.webp",1,3],"scarf_beta_16_7":["wardrobe-scarves-7.webp",2,3],"wear04_00":["wardrobe-clothes-1.webp",0,6],"wear05_00":["wardrobe-clothes-1.webp",1,6],"wear06_00":["wardrobe-clothes-1.webp",2,6],"wear07_00":["wardrobe-clothes-1.webp",3,6],"wear08_00":["wardrobe-shoes-1.webp",0,2],"wear09_00":["wardrobe-shoes-1.webp",1,2],"wear00_00":["wardrobe-gear-1.webp",0,6],"wear01_00":["wardrobe-gear-1.webp",1,6],"wear02_00":["wardrobe-gear-1.webp",2,6],"wear03_00":["wardrobe-gear-1.webp",3,6],"wear10_00":["wardrobe-gear-1.webp",4,6],"wear11_00":["wardrobe-gear-1.webp",5,6]};
+  const spriteFiles=[...new Set(Object.values(sprites).map(d=>d[0]))];
+  let registry=null, sheets={}, itemData={}, walk=null,idle=null,frames=null,idleFrames=null;
   function trim(source,d,glass){
     const sw=(source.naturalWidth||source.width)/d.cols,sh=(source.naturalHeight||source.height)/d.rows;
     const c=canvas(sw,sh),g=c.getContext('2d',{willReadFrequently:true});
     g.drawImage(source,d.col*sw,d.row*sh,sw,sh,0,0,sw,sh);
     const im=g.getImageData(0,0,sw,sh),a=im.data;
-    // Keep the main alpha-connected artwork. Stray pixels of a neighbouring
-    // illustration at a tile edge must never appear beside the worn item.
-    const seen=new Uint8Array(sw*sh),q=new Int32Array(sw*sh);let main=[];
-    for(let i=0;i<seen.length;i++){
-      if(seen[i]||a[i*4+3]<12)continue;
-      let end=0,start=0;seen[i]=1;q[end++]=i;
-      while(start<end){const k=q[start++],x=k%sw,y=(k/sw)|0;
-        for(const n of [x>0?k-1:-1,x<sw-1?k+1:-1,y>0?k-sw:-1,y<sh-1?k+sw:-1]){
-          if(n>=0&&!seen[n]&&a[n*4+3]>=12){seen[n]=1;q[end++]=n;}
-        }
-      }
-      if(end>main.length)main=Array.from(q.subarray(0,end));
-    }
-    // A pair of shoes may have two large disconnected components. Keep all
-    // substantial components inside the tile, not isolated border fragments.
+    // The exported direction atlas has clean, separated alpha cells. Keep
+    // all painted pieces, including tassels, shoe pairs and temples.
     let l=sw,t=sh,r=-1,b=-1;
-    const keep=new Uint8Array(sw*sh);for(const k of main)keep[k]=1;
-    if(d.sheet==='clothes'&&d.row===2&&d.col<2){
-      for(let k=0;k<keep.length;k++){const x=k%sw,y=(k/sw)|0;if(x>3&&x<sw-4&&y>3&&y<sh-4&&a[k*4+3]>=12)keep[k]=1;}
+    for(let i=0;i<sw*sh;i++){
+      if(a[i*4+3]<8){a[i*4+3]=0;continue;}
+      const x=i%sw,y=(i/sw)|0;l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);b=Math.max(b,y);
     }
-    for(let i=0;i<keep.length;i++){const j=i*4;if(!keep[i]){a[j+3]=0;continue;}const x=i%sw,y=(i/sw)|0;l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);b=Math.max(b,y);}
     if(r<l)return null;
     if(glass){
       // The inventory painting has opaque pale lenses. Turn only the cool,
@@ -60,12 +49,19 @@
     const result=canvas(r-l+1,b-t+1);result.getContext('2d').drawImage(c,l,t,result.width,result.height,0,0,result.width,result.height);
     return result;
   }
-  function item(key,slot){
+  function item(key,slot,row){
     if(!key||itemData[key]?.type!==slot)return null;
-    const d=registry.resolve('item',key);if(!d||!sheets[d.file])return null;
-    const base=[d.file,d.col,d.row,slot==='glasses'?'glass':''].join(':');
-    if(!atlasCache.has(base))atlasCache.set(base,trim(sheets[d.file],d,slot==='glasses'));
-    const img=atlasCache.get(base);return img?{img,hue:d.hue||0,key,slot,d}:null;
+    const d=registry.resolve('item',key);
+    const model=/^wear\d\d_\d\d$/.test(key)?key.slice(0,-2)+'00':key;
+    const source=sprites[model];
+    if(!d||!source||!sheets[source[0]])return null;
+    const [file,r,rows]=source;
+    const column=slot==='wings'?[3,1,2,0][row]:model==='wear02_00'?[3,2,1,0][row]:row;
+    const base=[file,r,column,slot].join(':');
+    if(!atlasCache.has(base)){
+      atlasCache.set(base,trim(sheets[file],{file,cols:4,rows,col:column,row:r},slot==='glasses'&&row!==3));
+    }
+    const img=atlasCache.get(base);return img?{img,hue:slot==='scarf'?0:d.hue||0,key,slot,d,row,model}:null;
   }
   function paint(g,it,left,top,w,h,angle=0,flip=false,src=null){
     if(!it)return;
@@ -116,26 +112,36 @@
     }
     g.putImageData(im,0,0);return c;
   }
-  function hatFor(eq,row){
-    const model=['hat_leaf','hat_star','hat_moon'].indexOf(eq.hat);
-    // Three original hats have real hand-painted front/side/back views.
-    if(model>=0&&directionalHats&&itemData[eq.hat]?.type==='hat'){
-      const k='directional-hat:'+row+':'+model,rect=hatRects[row][model];
-      if(!atlasCache.has(k)){const c=canvas(rect[2],rect[3]);c.getContext('2d').drawImage(directionalHats,...rect,0,0,c.width,c.height);atlasCache.set(k,c);}
-      return {img:atlasCache.get(k),hue:0,key:eq.hat,directional:true};
+  function bareBody(mask){
+    if(mask.bare)return mask.bare;
+    const c=canvas(W,HEIGHT),g=c.getContext('2d',{willReadFrequently:true});g.drawImage(mask.body,0,0);
+    const im=g.getImageData(0,0,W,HEIGHT),d=im.data,orig=new Uint8ClampedArray(d);
+    const m=mask.scarf.getContext('2d').getImageData(0,0,W,HEIGHT).data;
+    // The source panda came with a painted neck band. Clear it below the
+    // new scarf, using the adjacent original fur (including outside alpha)
+    // so the old knot does not protrude from under a different model.
+    for(let y=Math.floor(Y(.44));y<Y(.70);y++)for(let x=Math.floor(X(-.39));x<X(.39);x++){
+      const i=(y*W+x)*4;if(!m[i+3])continue;
+      const direction=y<Y(.51)?-1:1;
+      let yy=y+direction;
+      while(yy>Y(.38)&&yy<Y(.74)&&m[(yy*W+x)*4+3])yy+=direction;
+      const k=(yy*W+x)*4;
+      for(let j=0;j<4;j++)d[i+j]=orig[k+j];
     }
-    return item(eq.hat,'hat');
+    g.putImageData(im,0,0);mask.bare=c;
+    const head=canvas(W,HEIGHT),hg=head.getContext('2d');hg.drawImage(mask.body,0,0);hg.globalCompositeOperation='destination-out';hg.drawImage(mask.scarf,0,0);hg.globalCompositeOperation='source-over';hg.clearRect(0,Math.floor(Y(.515)),W,HEIGHT);mask.head=head;return c;
   }
   function build(eq,style,row,frame){
     const rect=frame<0?idleFrames[row]:frames[row][frame],classic=frame<0?idle:walk;
     const c=canvas(W,HEIGHT),g=c.getContext('2d'),layer=canvas(W,HEIGHT),l=layer.getContext('2d'),mask=maskFor(row,frame,classic,rect);
     const side=row===1||row===2,back=row===3,dir=row===1?-1:row===2?1:0,dx=offsets[row],bodyX=-dx*.48;
-    const body=tintedBody(mask,eq,style);
-    const hat=hatFor(eq,row),wing=item(eq.wings,'wings'),bag=item(eq.bag,'bag'),top=item(eq.top,'top'),bottom=item(eq.bottom,'bottom'),shoes=item(eq.shoes,'shoes'),glasses=item(eq.glasses,'glasses');
+    const hat=item(eq.hat,'hat',row),wing=item(eq.wings,'wings',row),bag=item(eq.bag,'bag',row),top=item(eq.top,'top',row),bottom=item(eq.bottom,'bottom',row),shoes=item(eq.shoes,'shoes',row),glasses=item(eq.glasses,'glasses',row),scarf=item(eq.scarf,'scarf',row);
+    const body=scarf?bareBody(mask):tintedBody(mask,eq,style);
     const satchel=bag?.d.col===3;
     // Back attachments follow shoulder anchors. They cannot cover the face.
-    if(wing){const w=side?.73:.91;paint(g,wing,bodyX-dir*.105-w/2,.447,w,.405,dir*.055,dir>0);}
-    if(bag&&!back&&!satchel)part(g,bag,bodyX-dir*.155,.84,side?.34:.42,.32,dir*.055);
+    if(wing){const w=side?.66:.91;if(!back)paint(g,wing,bodyX-dir*.095-w/2,.447,w,.405,dir*.035);}
+    if(bag&&side&&!satchel)part(g,bag,bodyX-dir*.155,.84,.34,.32,dir*.035);
+    if(glasses&&back&&glasses.d.col===0)paint(g,glasses,-.29,.245,.58,.13);
     g.drawImage(body,0,0);
     // Pants are fitted per leg, not a single floating pair. Mask each clothing
     // surface against the exact silhouette of the current walk/idle frame.
@@ -151,42 +157,48 @@
     }
     if(top){
       const w=side?.49:.56,ht=.278;
-      paint(l,top,bodyX-w/2,.529,w,ht,dir*.065,dir>0);
-      if(back){
-        // Rear fabric panel from the matching garment, avoiding a forward
-        // facing zipper/buckles. Keep the sewn sleeves and lower hem.
-        const im=top.img; l.save();l.beginPath();l.roundRect(X(-.144),Y(.58),px(.288),px(.19),px(.038));l.clip();
-        paint(l,top,-.145,.58,.29,.19,0,false,[im.width*.22,im.height*.34,im.width*.18,im.height*.43]);
-        l.restore();
-        l.save();l.strokeStyle='#392d2740';l.lineWidth=1;l.beginPath();l.moveTo(X(0),Y(.60));l.lineTo(X(0),Y(.76));l.stroke();l.restore();
-      }
+      paint(l,top,bodyX-w/2,.529,w,ht,dir*.025);
     }
-    if(bottom||top){l.globalCompositeOperation='destination-in';l.drawImage(mask.body,0,0);l.globalCompositeOperation='source-over';g.drawImage(layer,0,0);}
+    if(bottom||top){l.globalCompositeOperation='destination-in';l.drawImage(body,0,0);l.globalCompositeOperation='source-over';g.drawImage(layer,0,0);}
     // The scarf is already painted in every direction of the base panda.
     // Restore it after the fitted collar so it isn't buried by the jacket.
-    if(top){
+    if(top&&!scarf){
       l.clearRect(0,0,W,HEIGHT);l.drawImage(body,0,0);l.globalCompositeOperation='destination-in';l.drawImage(mask.scarf,0,0);l.globalCompositeOperation='source-over';g.drawImage(layer,0,0);
     }
     if(shoes){
-      const im=shoes.img,half=im.width/2;
-      // Shoe halves track individual soles and are drawn in depth order.
+      // A single, independently painted front/left/right/rear shoe is
+      // anchored to each sole. No slicing a shoe pair through the laces.
       for(const [fx,fy,angle] of legs){
-        const w=side?.179:.168,h=shoes.d.col===0?(side?.139:.152):.103;
-        paint(g,shoes,fx-w/2,fy-h,w,h,angle,dir<0,[fx<0?0:half,0,half,im.height]);
+        const w=side?.175:.155,h=clamp(w*shoes.img.height/shoes.img.width,.075,shoes.d.col===0?.152:.108);
+        paint(g,shoes,fx-w/2,fy-h,w,h,angle);
       }
     }
-    if(bag&&back&&!satchel)part(g,bag,bodyX,.855,.35,.33,0,true);
-    if(satchel)part(g,bag,side?-dir*.135:.175,.855,side?.245:.27,.275,dir*.10,dir>0);
+    if(wing&&back)paint(g,wing,-.455,.447,.91,.405);
+    if(bag&&!satchel&&back)part(g,bag,bodyX,.855,.35,.33);
+    if(bag&&!satchel&&!side&&!back){
+      // From the front, only the backpack's shoulder straps belong on
+      // the chest. Draw its painted buckled strap sections independently.
+      const im=bag.img;for(const [x,sx,ang] of [[-.17,.225,-.12],[.095,.625,.12]])paint(g,bag,x,.535,.075,.25,ang,false,[im.width*sx,im.height*.23,im.width*.17,im.height*.74]);
+    }
+    if(satchel)part(g,bag,side?-dir*.135:.175,.855,side?.245:.27,.275,dir*.065);
+    if(scarf){
+      const w=side?.46:.49,h=clamp(w*scarf.img.height/scarf.img.width,.12,.225);
+      paint(g,scarf,bodyX+dir*.025-w/2,.47,w,h,dir*.025);
+      // Put the lower face in front of the upper collar. Only use the
+      // existing head pixels, never the old scarf decoration.
+      g.drawImage(mask.head,0,0);
+    }
     if(glasses&&!back){
       const w=side?.305:.39,eyeX=side?dir*.129:0,ht=glasses.d.col===0?.163:.147;
-      paint(g,glasses,eyeX-w/2,.307-ht*.66,w,ht,dir*.035,dir>0);
+      paint(g,glasses,eyeX-w/2,.307-ht*.66,w,ht,dir*.025);
     }
+    if(glasses&&back&&glasses.d.col===1){const w=.49,h=clamp(w*glasses.img.height/glasses.img.width,.035,.075);paint(g,glasses,-w/2,.29,w,h,0,false,[0,glasses.img.height*.41,glasses.img.width,glasses.img.height*.34]);}
     if(hat){
       const broad=['hat_mint','hat_free_16_3','hat_royal','hat_beta_16_3','hat_club_16_2'].includes(hat.key);
       const w=(broad?.59:.51)*(side?.95:1);
       // The rim sits ON the forehead (above the eyes), not a whole hat
       // height above the crown. The existing alpha preserves open edges.
-      part(g,hat,dx*.32,.178,w,.345,hat.directional?0:dir*.065,!hat.directional&&dir>0);
+      part(g,hat,dx*.32,.178,w,.345,0);
     }
     return c;
   }
@@ -198,10 +210,12 @@
     else{looks.delete(key);looks.set(key,c);}
     const s=height/H;g.drawImage(c,x-CX*s,y-GROUND*s,W*s,HEIGHT*s);
   }
-  function configure({icons,images,items,walkSheet,idleSheet,walkFrames,standingFrames,hatSheet}){
-    registry=icons;sheets=images;itemData=items;walk=walkSheet;idle=idleSheet;frames=walkFrames;idleFrames=standingFrames;directionalHats=hatSheet||null;atlasCache.clear();looks.clear();masks.clear();
+  function configure({icons,images,items,walkSheet,idleSheet,walkFrames,standingFrames}){
+    for(const file of spriteFiles)if(!images[file])throw Error('Pandoki-Richtungssprite fehlt: '+file);
+    registry=icons;sheets=images;itemData=items;walk=walkSheet;idle=idleSheet;frames=walkFrames;idleFrames=standingFrames;atlasCache.clear();looks.clear();masks.clear();
   }
-  window.PandokiWardrobe=Object.freeze({configure,draw,
+  window.PandokiWardrobe=Object.freeze({configure,draw,spriteFiles:()=>spriteFiles.slice(),
+    spriteSource:(key,row)=>{const model=/^wear\d\d_\d\d$/.test(key)?key.slice(0,-2)+'00':key,d=sprites[model];const wing=model==='wear10_00'||model==='wear11_00'||model==='team_wings',column=wing?[3,1,2,0][row]:model==='wear02_00'?[3,2,1,0][row]:row;return d?{file:d[0],row:d[1],column,rows:d[2]}:null;},
     // Canvas direction indices: right, down-right, down, down-left,
     // left, up-left, up, up-right. Each diagonal uses its closest side.
     directionRow:direction=>[2,2,0,1,1,1,3,2][direction],
