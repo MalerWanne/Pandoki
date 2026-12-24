@@ -5,24 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <title>@yield('title') · Pandoki</title>
-<link rel="stylesheet" href="{{ asset('pandoki/pandoki.css') }}?v=1.0.0-beta.26.2">
+<link rel="stylesheet" href="{{ asset('pandoki/pandoki.css') }}?v=1.0.0-beta.26.6">
+<link rel="stylesheet" href="{{ asset('pandoki/icons.css') }}?v=1.0.0-beta.26.6">
 </head>
 <body class="@yield('body_class')">
 <header class="topbar">
   <nav class="shell nav" aria-label="Hauptnavigation">
     <a class="brand" href="{{ route('home') }}"><span class="brand-leaf" aria-hidden="true"><i></i></span><span>pandoki<span class="brand-suffix">.de</span></span></a>
     <div class="navlinks">
-      <a @if(request()->routeIs('home')) aria-current="page" @endif href="{{ route('home') }}">Startseite</a>
+      <a @if(request()->routeIs('home')) aria-current="page" @endif href="{{ route('home') }}"><span class="pdki" data-pdk-icon="home" aria-hidden="true"></span>Startseite</a>
       @auth
-        <a @if(request()->routeIs('dashboard','character')) aria-current="page" @endif href="{{ route('dashboard') }}">Mein Panda</a>
-        @can('manage-pandoki')<a href="{{ route('admin') }}">Verwaltung</a>@endcan
-        @can('moderate-pandoki')<a href="{{ route('pandoki.reports') }}">Teamzentrale</a>@endcan
-        <a href="{{ route('pandoki.club') }}">Club</a>
-        <a class="button small" href="{{ route('worlds') }}">Spielen</a>
-        <form action="{{ route('logout') }}" method="POST">@csrf<button class="nav-button">Abmelden</button></form>
+        <a @if(request()->routeIs('dashboard','character')) aria-current="page" @endif href="{{ route('dashboard') }}"><span class="pdki" data-pdk-icon="wardrobe" aria-hidden="true"></span>Mein Panda</a>
+        @can('manage-pandoki')<a href="{{ route('admin') }}"><span class="pdki" data-pdk-icon="gear" aria-hidden="true"></span>Verwaltung</a>@endcan
+        @can('moderate-pandoki')<a href="{{ route('pandoki.reports') }}"><span class="pdki" data-pdk-icon="shield" aria-hidden="true"></span>Teamzentrale</a>@endcan
+        <a href="{{ route('pandoki.club') }}"><span class="pdki" data-pdk-icon="medal" aria-hidden="true"></span>Club</a>
+        <a class="button small" href="{{ route('worlds') }}"><span class="pdki" data-pdk-icon="games" aria-hidden="true"></span>Spielen</a>
+        <form action="{{ route('logout') }}" method="POST">@csrf<button class="nav-button"><span class="pdki" data-pdk-icon="door" aria-hidden="true"></span>Abmelden</button></form>
       @else
-        <a @if(request()->routeIs('login')) aria-current="page" @endif href="{{ route('login') }}">Einloggen</a>
-        @if (Route::has('register') && config('pandoki.registration_open'))<a class="button small" href="{{ route('register') }}">Panda erstellen</a>@endif
+        <a @if(request()->routeIs('login')) aria-current="page" @endif href="{{ route('login') }}"><span class="pdki" data-pdk-icon="key" aria-hidden="true"></span>Einloggen</a>
+        @if (Route::has('register') && config('pandoki.registration_open'))<a class="button small" href="{{ route('register') }}"><span class="pdki" data-pdk-icon="paw" aria-hidden="true"></span>Panda erstellen</a>@endif
       @endauth
     </div>
   </nav>
@@ -33,7 +34,8 @@
   @endif
   @yield('content')
 </main>
-<footer class="portal-footer"><div class="shell foot"><span><strong>Pandoki</strong> · Ein unabhängiges Spieleprojekt</span><span>Island Life 1.0.0-beta.26.2</span></div></footer>
+<footer class="portal-footer"><div class="shell foot"><span><strong>Pandoki</strong> · Ein unabhängiges Spieleprojekt</span><span>Island Life 1.0.0-beta.26.6</span></div></footer>
+<script src="{{ asset('pandoki/icons.js') }}?v=1.0.0-beta.26.6" defer></script>
 @stack('scripts')
 </body>
 </html>

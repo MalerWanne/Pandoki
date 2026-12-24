@@ -21,7 +21,7 @@
 <label>Grund der Änderung<input name="reason" minlength="5" maxlength="160" required placeholder="z. B. Namen korrigiert"></label>
 <button class="button" type="submit">Änderungen speichern</button>
 </form></section>
-<aside class="panel"><h2>Clubmitgliedschaft</h2><p>@if($club['active'])<strong class="club-player-name">♛ Aktiv</strong><br>{{ $club['lifetime']?'Lebenslang':$club['expires_at'] }}@else Keine aktive Clubmitgliedschaft @endif</p><p>PREM und CLUB sind unabhängig. Zahlungsfreischaltungen werden hier nicht bearbeitet. Passwörter und E-Mail-Adressen werden nicht angezeigt.</p></aside>
+<aside class="panel"><h2>Clubmitgliedschaft</h2><p>@if($club['active'])<strong class="club-player-name"><span class="pdki" data-pdk-icon="medal" aria-hidden="true"></span>Aktiv</strong><br>{{ $club['lifetime']?'Lebenslang':$club['expires_at'] }}@else Keine aktive Clubmitgliedschaft @endif</p><p>PREM und CLUB sind unabhängig. Zahlungsfreischaltungen werden hier nicht bearbeitet. Passwörter und E-Mail-Adressen werden nicht angezeigt.</p></aside>
 </div>
 <section class="panel"><h2>Änderungsprotokoll</h2>
 @forelse($history as $entry)

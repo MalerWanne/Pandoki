@@ -1,4 +1,4 @@
-# Pandoki – Island Life 1.0.0-beta.26.2
+# Pandoki – Island Life 1.0.0-beta.26.6
 ## Hetzner-Webspace / https://pandoki.de
 
 Dieses **kumulative Installationspaket** enthält den eigenen Pandoki-Spielcode, alle bisherigen
@@ -13,7 +13,7 @@ git clone https://github.com/MalerWanne/Pandoki.git
 cd Pandoki
 bash install-live.sh
 ```
-Der Installer legt `~/Projekte/Pandoki/PandokiLive-beta26.2` neu an. Er ersetzt keine frühere
+Der Installer legt `~/Projekte/Pandoki/PandokiLive-beta26.6` neu an. Er ersetzt keine frühere
 Anwendung, verlangt PHP 8.3+ (dein PHP 8.4.29 ist passend) mit PDO MySQL und SQLite, Composer und Internetzugang für Composer.
 Er führt eine getrennte SQLite-Testmigration, PHP-Feature-Tests und Blade-Compile aus.
 Er bricht bei Fehlern ab. Wenn ein Pfad bereits existiert, bitte nicht löschen – optional als
@@ -21,7 +21,7 @@ erstes Argument ein anderes privates, noch nicht existierendes Verzeichnis wähl
 
 ### 2. Live-Zugangsdaten setzen
 ```bash
-nano ~/Projekte/Pandoki/PandokiLive-beta26.2/.env
+nano ~/Projekte/Pandoki/PandokiLive-beta26.6/.env
 ```
 Platzhalter durch die eigenen privaten Datenbankwerte ersetzen:
 ```dotenv
@@ -67,7 +67,7 @@ werden jedoch nicht automatisch importiert. Durch den neuen APP_KEY können alte
 
 ### 4. Owner anmelden und Beta-Zugang öffnen
 ```bash
-cd ~/Projekte/Pandoki/PandokiLive-beta26.2
+cd ~/Projekte/Pandoki/PandokiLive-beta26.6
 php artisan pandoki:create-founder DEIN-SPIELERNAME DEINE-ECHTE-MAILADRESSE
 ```
 Eigene E-Mail einsetzen; das Passwort wird interaktiv ohne Anzeige abgefragt. Falls der Account
@@ -96,7 +96,7 @@ beginnt weiterhin bei Miko auf der Bambuslichtung; Beta 23 bleibt unberührt.
 Bestehende Charaktere werden durch die Migration nicht automatisch zurückgesetzt.
 Um die Akademie mit einem vorhandenen eigenen Account gezielt zu testen:
 ```bash
-cd ~/Projekte/Pandoki/PandokiLive-beta26.2
+cd ~/Projekte/Pandoki/PandokiLive-beta26.6
 php artisan pandoki:tutorial DEIN-SPIELERNAME
 ```
 Den Spielernamen anpassen und die Bestätigung lesen. Der Befehl startet nur das

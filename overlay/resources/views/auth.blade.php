@@ -13,7 +13,7 @@
       <input id="name" name="name" required minlength="3" maxlength="20" pattern="[A-Za-z0-9_]+" autocomplete="nickname" value="{{ old('name') }}">
       <small>3–20 Zeichen: Buchstaben, Zahlen und Unterstriche.</small>
       @if (\App\Support\PandokiBeta::required())
-      <div class="beta-access"><strong>✦ Geschlossene Beta</strong><p>Du benötigst einen Einladungscode vom Pandoki-Team. Nach erfolgreicher Registrierung erhältst du das Beta-Tester-Abzeichen.</p>
+      <div class="beta-access"><strong><span class="pdki" data-pdk-icon="star" aria-hidden="true"></span>Geschlossene Beta</strong><p>Du benötigst einen Einladungscode vom Pandoki-Team. Nach erfolgreicher Registrierung erhältst du das Beta-Tester-Abzeichen.</p>
       <label for="beta_code">BETA-CODE</label>
       <input id="beta_code" type="password" name="beta_code" required minlength="8" maxlength="64" autocomplete="off" spellcheck="false">
       </div>
