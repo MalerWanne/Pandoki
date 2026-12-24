@@ -2,7 +2,7 @@
 set -Eeuo pipefail
 umask 077
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
-target="${1:-$HOME/Projekte/Pandoki/PandokiLive-beta26.3}"
+target="${1:-$HOME/Projekte/Pandoki/PandokiLive-beta26.4}"
 [[ ! -e "$target" && ! -L "$target" ]] || { echo "Ziel existiert bereits: $target" >&2; exit 1; }
 for tool in php composer tar curl; do command -v "$tool" >/dev/null || { echo "$tool fehlt"; exit 1; }; done
 php -r 'if(version_compare(PHP_VERSION,"8.3","<") || !extension_loaded("pdo_sqlite") || !extension_loaded("pdo_mysql")) {fwrite(STDERR,"PHP >=8.3, PDO-SQLite und PDO-MySQL erforderlich.\n"); exit(1);}'

@@ -2,7 +2,7 @@
 @section('title','Pandoki-Insel')
 @section('body_class','game-page immersion-page')
 @push('styles')
-<link rel="stylesheet" href="{{ asset('pandoki/game.css') }}?v=1.0.0-beta.31">
+<link rel="stylesheet" href="{{ asset('pandoki/game.css') }}?v=1.0.0-beta.32">
 @endpush
 @section('content')
 <div class="island-session world-v2 world-v3" id="game-window" aria-label="Pandoki-Spiel">
@@ -111,8 +111,9 @@
 <script type="application/json" id="chat-catalog">@json(['presets'=>config('pandoki_chat.presets'),'emoji'=>config('pandoki_chat.emoji')])</script>
 @endsection
 @push('scripts')
-<script src="{{ asset('pandoki/icons.js') }}?v=1.0.0-beta.31" defer></script>
-<script src="{{ asset('pandoki/effects.js') }}?v=1.0.0-beta.31" defer></script>
-<script src="{{ asset('pandoki/objects.js') }}?v=1.0.0-beta.31" defer></script>
-<script src="{{ asset('pandoki/adventure.js') }}?v=1.0.0-beta.31" defer></script>
+<script src="{{ asset('pandoki/icons.js') }}?v=1.0.0-beta.32" defer></script>
+<script src="{{ asset('pandoki/effects.js') }}?v=1.0.0-beta.32" defer></script>
+<script src="{{ asset('pandoki/objects.js') }}?v=1.0.0-beta.32" defer></script>
+<script src="{{ asset('pandoki/inventory-icons.js') }}?v=1.0.0-beta.32" defer></script>
+<script src="{{ asset('pandoki/adventure.js') }}?v=1.0.0-beta.32" defer></script>
 @endpush

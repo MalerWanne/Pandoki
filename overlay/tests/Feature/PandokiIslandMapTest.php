@@ -34,14 +34,14 @@ class PandokiIslandMapTest extends TestCase {
         $this->act($a,'panel')->assertJsonPath('panel.map.players.town',1);
     }
     public function test_every_world_action_has_a_drawn_object(): void {
-        $source=file_get_contents(public_path('pandoki/objects.js'));
+        $source=file_get_contents(public_path('pandoki/objects.js'));$icons=file_get_contents(public_path('pandoki/icons.js'));
         foreach(array_keys(config('adventure.interactions')) as $key)$this->assertMatchesRegularExpression('/\b'.preg_quote($key,'/').':\'/',$source,$key);
-        foreach(config('adventure.life.nodes') as $node)$this->assertMatchesRegularExpression('/\b'.$node['resource'].':\'/',$source,$node['resource']);
+        foreach(config('adventure.life.nodes') as $node)$this->assertMatchesRegularExpression('/[ \']res_'.$node['resource'].'[ \']/',$icons,$node['resource']);
         $this->assertFileExists(public_path('pandoki/art/objects.webp'));
     }
     public function test_every_requested_icon_is_part_of_the_picture_set(): void {
         $icons=file_get_contents(public_path('pandoki/icons.js'));$this->assertSame(1,preg_match("/NAMES='([a-z_ ]+)'/",$icons,$m));$names=explode(' ',$m[1]);
-        $this->assertSame([2000,2400],array_slice(getimagesize(public_path('pandoki/art/objects.webp')),0,2));$this->assertLessThanOrEqual(120,count($names));
+        $this->assertSame([2000,2800],array_slice(getimagesize(public_path('pandoki/art/objects.webp')),0,2));$this->assertLessThanOrEqual(140,count($names));
         preg_match_all("/SIGNS=\{(.*?)\};/s",$icons,$signs);preg_match_all("/:'([a-z_]+)'/",$signs[1][0],$used);
         preg_match_all('/data-px="([a-z_]+)"/',file_get_contents(resource_path('views/world.blade.php')),$page);
         $script=file_get_contents(public_path('pandoki/adventure.js'));preg_match_all('/\[\[([a-z_]+)\]\]/',$script,$direct);

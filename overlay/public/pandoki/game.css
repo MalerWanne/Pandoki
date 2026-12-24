@@ -314,10 +314,10 @@
 @media(prefers-reduced-motion:reduce){#game-window #adventure-stage.scene-in,#game-window .fx-medal,#game-window .fx-rays,#game-window .level-up strong{animation:none}#game-window .scene-title.play,#game-window .fx-reward{animation-timing-function:steps(1)}}
 
 /* Beta 29: one painted icon set for menus, map and mini games */
-.px{display:inline-block;flex:none;width:1.5em;height:1.5em;margin:-.3em .06em;vertical-align:-.08em;background:url('art/objects.webp?v=31') var(--px)/1000% 1200% no-repeat;filter:drop-shadow(0 1px 1px #3a200a66)}
-#game-window .game-illustration.px{background:url('art/objects.webp?v=31') var(--px)/1000% 1200% no-repeat;filter:drop-shadow(0 2px 2px #2a160799)}
+.px{display:inline-block;flex:none;width:1.5em;height:1.5em;margin:-.3em .06em;vertical-align:-.08em;background:url('art/objects.webp?v=32') var(--px)/1000% 1400% no-repeat;filter:drop-shadow(0 1px 1px #3a200a66)}
+#game-window .game-illustration.px{background:url('art/objects.webp?v=32') var(--px)/1000% 1400% no-repeat;filter:drop-shadow(0 2px 2px #2a160799)}
 #game-window .dock-icon .game-illustration.px{width:52px;height:52px;margin:-5px -3px -3px}
-#game-window .coin-medal.px{width:32px;height:32px;margin:-4px -2px -4px -6px;border:0;border-radius:0;background:url('art/objects.webp?v=31') var(--px)/1000% 1200% no-repeat}
+#game-window .coin-medal.px{width:32px;height:32px;margin:-4px -2px -4px -6px;border:0;border-radius:0;background:url('art/objects.webp?v=32') var(--px)/1000% 1400% no-repeat}
 #game-window .hud-mini .px{width:27px;height:27px;margin:-4px -2px -4px -4px}
 #game-window .square-control .px{width:30px;height:30px;margin:0}
 #game-window .g-chat-btn .px{width:29px;height:29px;margin:-2px}
@@ -336,11 +336,11 @@
 #game-window .stellar-tile .px{width:34px;height:34px;margin:-6px 0;vertical-align:middle}
 #game-window .parcel-symbol .px{width:104px;height:104px;margin:0}
 #game-window .quest-state-symbol .px{width:22px;height:22px;margin:0}
-#game-window .fx-coin{border:0;border-radius:0;width:30px;height:30px;background:url('art/objects.webp?v=31') 66.666% 63.636%/1000% 1200% no-repeat;box-shadow:none;filter:drop-shadow(0 0 7px #ffd75c)}
+#game-window .fx-coin{border:0;border-radius:0;width:30px;height:30px;background:url('art/objects.webp?v=32') 66.666% 53.846%/1000% 1400% no-repeat;box-shadow:none;filter:drop-shadow(0 0 7px #ffd75c)}
 @media(max-width:760px){#game-window .dock-icon .game-illustration.px{width:42px;height:42px;margin:-3px 0 -2px}#game-window .item-icon{width:54px;height:54px}#game-window .item-icon .px{width:46px;height:46px}}
 #game-window .region-choice .px,#game-window .emote-choice .px{width:29px;height:29px;margin:-7px 5px -7px -5px;vertical-align:middle}
 @media(max-width:760px){#game-window .g-time{font-size:11.5px;padding-left:7px;padding-right:8px}#game-window .g-time .px{width:17px;height:17px;margin:-3px 0}}
-/* Beta 31: painted signs on buttons */
+/* Painted signs on buttons */
 #game-window :is(#discover-close,#chat-close,#world-bubble-close,#panel-close,#report-close,.g-close) .px{width:22px;height:22px;margin:0;vertical-align:middle}
 #game-window #story-guide .px{width:27px;height:27px;margin:0}
 #game-window #chat-send .px{width:27px;height:27px;margin:0}
