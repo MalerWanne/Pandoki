@@ -11,7 +11,6 @@
     [[90,980,176,258],[387,981,172,256],[682,981,172,259],[974,980,172,253]]
   ];
   const IDLE_FRAMES=[[149,39,346,532],[742,49,342,520],[151,654,341,524],[733,655,349,526]];
-  const TONES={classic:null,mint:162,sunset:12,night:263,scarf_amber:28,scarf_ocean:185,scarf_rose:340,scarf_fest:48};
   const SITES=[
     {key:'spring',x:250,y:366,hitX:244,hitY:310,label:'Quellstein'},
     {key:'garden',x:720,y:440,hitX:726,hitY:366,label:'Saatgarten'},
@@ -30,44 +29,6 @@
       img.onload=()=>resolve(img);img.onerror=()=>reject(Error('Grafik konnte nicht geladen werden: '+path));
       img.src=new URL(path,base).href;
     });
-  }
-  function hue(r,g,b){
-    r/=255;g/=255;b/=255;const max=Math.max(r,g,b),min=Math.min(r,g,b),d=max-min,l=(max+min)/2;
-    if(d===0)return [0,0,l];
-    let h=max===r?(g-b)/d+(g<b?6:0):max===g?(b-r)/d+2:(r-g)/d+4;
-    return [h*60,d/(1-Math.abs(2*l-1)),l];
-  }
-  function rgb(h,s,l){
-    const c=(1-Math.abs(2*l-1))*s,x=c*(1-Math.abs((h/60)%2-1)),m=l-c/2;
-    const a=h<60?[c,x,0]:h<120?[x,c,0]:h<180?[0,c,x]:h<240?[0,x,c]:h<300?[x,0,c]:[c,0,x];
-    return a.map(v=>Math.round((v+m)*255));
-  }
-  // Runtime palette swaps in the scarf band only; original PNG is not edited.
-  function palette(sheet, target, frames=FRAMES){
-    if(target===null)return sheet;
-    const c=document.createElement('canvas');c.width=sheet.naturalWidth;c.height=sheet.naturalHeight;
-    const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(sheet,0,0);
-    const im=x.getImageData(0,0,c.width,c.height),p=im.data;
-    for(const row of frames)for(const [sx,sy,sw,sh] of row){
-      for(let y=sy+Math.floor(sh*.43);y<sy+Math.floor(sh*.67);y++){
-        for(let xx=sx;xx<sx+sw;xx++){
-          const i=(y*c.width+xx)*4;if(p[i+3]<120)continue;
-          const [h,s,l]=hue(p[i],p[i+1],p[i+2]);
-          if(h<48||h>104||s<.19||l<.17||l>.78)continue;
-          const [r,g,b]=rgb((target+(h-67)*.65+360)%360,Math.min(.62,s*.94),l);
-          p[i]=r;p[i+1]=g;p[i+2]=b;
-        }
-      }
-    }
-    x.putImageData(im,0,0);return c;
-  }
-  function drawIdle(ctx,skins,style,row,x,y,height){
-    const [sx,sy,sw,sh]=IDLE_FRAMES[row];const w=height*sw/sh;ctx.drawImage(skins[style]||skins.classic,sx,sy,sw,sh,x-w/2,y-height,w,height);
-  }
-  function sprite(ctx,skins,style,row,frame,x,y,height){
-    const [sx,sy,sw,sh]=FRAMES[row][frame];
-    const pad=4, aw=sw+pad*2,ah=sh+pad*2, w=height*aw/ah;
-    ctx.drawImage(skins[style]||skins.classic,sx-pad,sy-pad,aw,ah,x-w/2,y-height,w,height);
   }
   function pointOK(p){
     return p.x>=85&&p.x<=875&&p.y>=180&&p.y<=535&&!OBSTACLES.some(o=>p.x>=o.x&&p.x<=o.x+o.w&&p.y>=o.y&&p.y<=o.y+o.h);
@@ -124,9 +85,9 @@
   const $=id=>document.getElementById(id), ctx=canvas.getContext('2d'), catalog=JSON.parse($('adventure-catalog').textContent);
   const {regions,landmarks,items,pets,emotes,games,interactions={},npcs={},story_quests:storyQuests={},treasure_sites:treasureSites={}}=catalog, uid=Number(canvas.dataset.userId);
   const dialog=$('adventure-dialog'), content=$('panel-content'), csrf=document.querySelector('meta[name=csrf-token]').content;
-  const nextCfg=$('next-catalog')?JSON.parse($('next-catalog').textContent):{};const fieldCfg=$('field-catalog')?JSON.parse($('field-catalog').textContent):{};const lifeCfg=catalog.life||{};const horizonCfg=$('horizon-catalog')?JSON.parse($('horizon-catalog').textContent):{};let clubHatSheet=null,extraPetSheet=null,horizonPetSheet=null,dokiTrick=null,placementRotation=0;
+  const nextCfg=$('next-catalog')?JSON.parse($('next-catalog').textContent):{};const fieldCfg=$('field-catalog')?JSON.parse($('field-catalog').textContent):{};const lifeCfg=catalog.life||{};const horizonCfg=$('horizon-catalog')?JSON.parse($('horizon-catalog').textContent):{};let extraPetSheet=null,horizonPetSheet=null,dokiTrick=null,placementRotation=0;
   const state={tutorialTarget:null,fieldTarget:null,living:{},resourceTarget:null,me:{id:uid,x:480,y:440,region:'glade',room_owner:0,coins:0,level:1,style:canvas.dataset.style},players:[],claimed:new Set(),home:{},panel:null,path:[],target:null,claim:null,interaction:null,completed:new Set(),furnitureTarget:null,npcTarget:null,treasureTarget:null,story:{}};
-  const visuals=new Map(), images=new Map(), loading=new Map();let skins=null,idleSkins=null,petSheet=null,furnitureSheet=null,clothesSheet=null,hatSheet=null,activePanel=null,pending=0,queue=Promise.resolve(),lastRefresh=0,stopped=false,placing=null,game=null,race=null,gameTimer=null,guideIndex=0,dialogueAction=null,sound=false,audio=null,soundTimer=null,jumpUntil=0,regionVersion=0,frameLast=performance.now(),placementPreview=null;
+  const visuals=new Map(), images=new Map(), loading=new Map();let wardrobeReady=false,petSheet=null,furnitureSheet=null,activePanel=null,pending=0,queue=Promise.resolve(),lastRefresh=0,stopped=false,placing=null,game=null,race=null,gameTimer=null,guideIndex=0,dialogueAction=null,sound=false,audio=null,soundTimer=null,jumpUntil=0,regionVersion=0,frameLast=performance.now(),placementPreview=null;
   const status=s=>{$('game-status').textContent=s;};
   const flash=s=>{$('panel-message').hidden=!s;$('panel-message').textContent=s||'';};
   const h=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;if(['item-icon','interaction-icon','interaction-arrow','club-mark'].includes(cls))window.PandokiIcons?.decorate(n,text);return n;};
@@ -203,26 +164,12 @@
   function prop(im,tile,x,y,w,height){if(!im||!tile)return;const iw=im.naturalWidth/3,ih=im.naturalHeight/2;ctx.drawImage(im,tile[0]*iw,tile[1]*ih,iw,ih,x,y,w,height);}
   // The atlas uses custom, alpha-bounded source rectangles. Keep native object proportions.
   const FURNITURE_RECTS={rug:[18,112,515,383],plant:[550,4,451,486],lamp:[1135,0,320,507],cushion:[25,574,480,375],chest:[520,540,505,456],stool:[1070,530,430,465]};
-  const HAT_RECTS=[
-    [[38,81,300,256],[378,80,321,254],[739,81,329,253]],
-    [[30,416,304,269],[375,415,325,263],[730,415,338,267]],
-    [[35,752,307,275],[370,750,330,268],[731,748,330,267]],
-    [[41,1107,290,262],[377,1108,318,258],[732,1108,320,262]]
-  ];
   function furnitureGeometry(key,p){
     key=items[key]?.art_key||key;const src=FURNITURE_RECTS[key];if(!src||!p)return null;
     const scale=.86+clamp((Number(p.y)-310)/215,0,1)*.24;
     const want={rug:167,plant:104,lamp:102,cushion:88,chest:96,stool:63}[key]*scale;
     let w=want,h=want*src[3]/src[2];if(['plant','lamp','stool'].includes(key)){h=want;w=h*src[2]/src[3];}
     return {src,w,h,x:Number(p.x)-w/2,y:Number(p.y)-(key==='rug'?h*.5:h)+3};
-  }
-  function fittedHat(key,row,x,y,height){
-    const hat=items[key];if(!hat)return;
-    if(hat.atlas&&clubHatSheet){const rects=[[12,88,489,350],[555,6,420,526],[1020,87,510,365],[3,537,504,389],[510,570,503,435],[1020,541,511,391]];const src=rects[hat.tile[1]*3+hat.tile[0]];if(!src)return;const w=height*.64,h=Math.min(height*.47,w*src[3]/src[2]);ctx.save();if(hat.hat_shift!=null)ctx.filter='hue-rotate('+hat.hat_shift+'deg)';ctx.drawImage(clubHatSheet,...src,x-w/2,y-height+height*.18-h,w,h);ctx.restore();return;}
-    const src=HAT_RECTS[row]?.[hat.tile?.[0]];if(!hatSheet||!src)return;
-    let w=height*.55,h=w*src[3]/src[2];if(h>height*.41){h=height*.41;w=h*src[2]/src[3];}
-    const shift=row===1?-height*.025:row===2?height*.025:0;
-    ctx.drawImage(hatSheet,...src,x+shift-w/2,y-height+height*.19-h,w,h);
   }
   function furniture(key,p){
     const item=items[key];if(!item||!p)return;const x=Number(p.x),y=Number(p.y);
@@ -257,7 +204,6 @@
     g.putImageData(pixels,0,0);return c;
   }
   function drawNextPiece(it,x,y,w,height,g=ctx){if(!it||it.atlas!=='next-clothes.png')return;const im=gearAtlas||images.get(it.atlas);if(!im)return;const grid=it.grid||[4,3],sw=(im.naturalWidth||im.width)/grid[0],sh=(im.naturalHeight||im.height)/grid[1];g.save();const shift=it.hue_shift??it.hat_shift;if(shift!=null)g.filter='hue-rotate('+shift+'deg)';g.drawImage(im,it.tile[0]*sw,it.tile[1]*sh,sw,sh,x-w/2,y,w,height);g.restore();}
-  function drawNextGear(eq,row,x,y,height,back,g=ctx){const parts=back?[['wings',.95,.68,.83],['bag',.43,.47,.62]]:[['top',.52,.38,.59],['bottom',.46,.23,.27],['shoes',.45,.15,.15],['glasses',.45,.18,.77]];if(!back&&row===1)parts.push(['bag',.43,.47,.62]);for(const [slot,w,h,top] of parts){if(slot==='glasses'&&row===1)continue;if(back&&slot==='bag'&&row===1)continue;drawNextPiece(items[eq[slot]],x,y-height*top,height*w,height*h,g);}}
   function drawPlayer(p,now){
     let x=p.x,y=p.y;const v=p.v;let baseH=75+clamp((y-180)/355,0,1)*18;let bob=0;
     const own=p.id===uid;
@@ -271,9 +217,8 @@
     }
     drawPet(p,x,y,now);ellipse(x,y+2,21,7,'#253a3150');
     if(own){ctx.beginPath();ctx.ellipse(x,y+2,26,10,0,0,Math.PI*2);ctx.strokeStyle='#ffefd5aa';ctx.lineWidth=2;ctx.stroke();}
-    const eq=p.equipped||{};if(items[eq.scarf]?.hue!=null&&!skins[eq.scarf]){skins[eq.scarf]=palette(skins.classic,items[eq.scarf].hue);idleSkins[eq.scarf]=palette(idleSkins.classic,items[eq.scarf].hue,IDLE_FRAMES.map(f=>[f]));}const style=skins[eq.scarf]?eq.scarf:p.style;
-    drawNextGear(eq,v.row,x,y+bob,baseH,true);if(v.moving)sprite(ctx,skins,style,v.row,v.frame,x,y+bob,baseH);else drawIdle(ctx,idleSkins,style,v.row,x,y+bob,baseH);
-    drawNextGear(eq,v.row,x,y+bob,baseH,false);if(eq.hat)fittedHat(eq.hat,v.row,x,y+bob,baseH);
+    const eq=p.equipped||{};
+    window.PandokiWardrobe.draw(ctx,{equipment:eq,style:p.style,row:v.row,frame:v.moving?v.frame:-1,x,y:y+bob,height:baseH});
     rankLabel(p,x,y+20,own);if(own&&state.living.title&&lifeCfg.titles?.[state.living.title])label(lifeCfg.titles[state.living.title].name,x,y+43,'#78613c');
     const msg=chatState.messages.filter(m=>Number(m.sender_id)===Number(p.id)&&m.age+(Date.now()-chatAt)/1000<6).at(-1);
     if(msg)chatBubble(msg.body,x,y-baseH-24+bob);else if(p.emote)label(p.emote,x,y-baseH-16+bob,'#526c3d');
@@ -283,7 +228,7 @@
     v.seen=now;let dx=p.x-v.x,dy=p.y-v.y,d=Math.hypot(dx,dy);v.moving=d>1.3;
     if(v.moving){
       // Eight directional movement vectors; four hand-drawn pose rows are shared by diagonals.
-      v.direction=(Math.round(Math.atan2(dy,dx)/(Math.PI/4))+8)%8;v.row=[2,2,0,1,1,1,3,2][v.direction];
+      v.direction=(Math.round(Math.atan2(dy,dx)/(Math.PI/4))+8)%8;v.row=window.PandokiWardrobe.directionRow(v.direction);
       let step=Math.min(d,dt*230);v.x+=dx/d*step;v.y+=dy/d*step;v.phase+=dt*8.6;
     }else{v.x=p.x;v.y=p.y;v.phase=0;}
     v.frame=Math.floor(v.phase)%4;return {...p,x:v.x,y:v.y,v};
@@ -296,7 +241,7 @@
   function drawNpcMark(n){const [mark,col]=npcMark(n),y=n.y-125;ellipse(n.x,y,16,16,'#2c4935');ellipse(n.x,y,13,13,col);glyph(mark,n.x,y,24,'#fff8df',700);}
   function scene(now){
     const dt=Math.min(.07,(now-frameLast)/1000);frameLast=now;
-    const reg=regions[state.me.region],spec=sceneSpec(),im=images.get(spec.art);if(!im||!skins){requestAnimationFrame(scene);return;}
+    const reg=regions[state.me.region],spec=sceneSpec(),im=images.get(spec.art);if(!im||!wardrobeReady){requestAnimationFrame(scene);return;}
     ctx.clearRect(0,0,W,H);crop(im,spec.tile,0,0,W,H);if(state.me.region==='tutorial')drawTutorial(now);else drawLiving(now);drawStoryAtmosphere(now);drawChangedObjects(now);drawExpeditionDecor(now);drawHorizonWorld(now);
     // Light particles drift around the scene; no interaction or blocking overlay.
     if(['forest','glade','harbor','cave'].includes(state.me.region))for(let i=0;i<18;i++){const a=now/1700+i*1.72;ellipse(170+i*36%630+Math.sin(a)*17,110+i*23%280+Math.cos(a*.7)*12,1.3,1.3,'rgba(255,244,183,'+(.2+.3*(Math.sin(a)+1)/2)+')');}
@@ -317,7 +262,7 @@
     requestAnimationFrame(scene);
   }
   function aim(x,y,key=null){
-    if(!skins||stopped||!$('room-loading').hidden)return;
+    if(!wardrobeReady||stopped||!$('room-loading').hidden)return;
     closeWorldBubble();state.tutorialTarget=null;state.fieldTarget=null;state.interaction=null;state.furnitureTarget=null;state.npcTarget=null;state.treasureTarget=null;state.resourceTarget=null;state.claim=null;state.target=null;const p=state.me;
     if(p.region==='glade')state.path=pathfind(p,{x,y});
     else{const lower=p.region==='beach'?400:345;state.path=[{x:Math.round(clamp(x,120,840)),y:Math.round(clamp(y,lower,535))}];}
@@ -365,7 +310,7 @@
   }
   function canvasPoint(e){const rect=canvas.getBoundingClientRect();return {x:(e.clientX-rect.left)*W/rect.width,y:(e.clientY-rect.top)*H/rect.height};}
   canvas.addEventListener('pointerdown',e=>{
-    if(stopped||!skins||dialog.open||$('chat-report-dialog')?.open)return;closePopovers();const {x,y}=canvasPoint(e);
+    if(stopped||!wardrobeReady||dialog.open||$('chat-report-dialog')?.open)return;closePopovers();const {x,y}=canvasPoint(e);
     if(state.me.region==='tutorial'){
       const t=state.living.tutorial,target=t?.task?.target;
       if(target&&Math.abs(x-target[0])<52&&y>=target[1]-125&&y<=target[1]+35){guideTutorial();return;}
@@ -589,10 +534,16 @@
   }
   let fashionFilter={shop:{slot:'all',access:'all',page:0},wardrobe:{slot:'all',access:'all',page:0}};
   function nextSelect(entries,label){const n=h('select','life-field');n.setAttribute('aria-label',label);for(const [key,name] of entries){const o=h('option','',name);o.value=key;n.append(o);}return n;}
-  function lookPreview(eq,style){const c=h('canvas','look-preview');c.width=180;c.height=200;c.setAttribute('aria-label','Vorschau der Kleidung');const g=c.getContext('2d');if(!g||!idleSkins)return c;drawNextGear(eq||{},0,90,175,145,true,g);drawIdle(g,idleSkins,style||'classic',0,90,175,145);drawNextGear(eq||{},0,90,175,145,false,g);return c;}
+  function lookPreview(eq,style){
+    const wrap=h('div','look-preview-wrap'),c=h('canvas','look-preview');c.width=230;c.height=245;let row=0;
+    const g=c.getContext('2d'),names=['Vorne','Links','Rechts','Hinten'];
+    function paint(){if(!g||!wardrobeReady)return;g.clearRect(0,0,c.width,c.height);window.PandokiWardrobe.draw(g,{equipment:eq||{},style:style||'classic',row,frame:-1,x:115,y:220,height:164});c.setAttribute('aria-label','Kleidungsvorschau: '+names[row]);}
+    const rotate=button('Drehen · Vorne',()=>{row=(row+1)%4;paint();rotate.textContent='Drehen · '+names[row];},'look-turn');
+    wrap.append(c,rotate);paint();return wrap;
+  }
   function renderFashion(type){
     const p=state.panel,f=fashionFilter[type],ward=type==='wardrobe',slots={all:'Alle',...nextCfg.slots,furniture:'Möbel',petgear:'Doki-Zubehör'};
-    if(ward){const lead=card('Dein Look','Ausrüstung wird dauerhaft gespeichert. Kopf und Schal erscheinen vollständig in der Welt.');lead.prepend(lookPreview(p.equipped,state.me.style));lead.append(button('Gespeicherte Outfits',()=>openPanel('outfits')),button('Zum Shop',()=>openPanel('shop')));const worn=h('div','worn-items');for(const k of Object.values(p.equipped||{}))if(items[k]){const n=itemPicture(k);n.title=items[k].name;n.setAttribute('role','img');n.setAttribute('aria-label',items[k].name);n.setAttribute('aria-hidden','false');worn.append(n);}lead.append(worn);content.append(lead);const styles=menuGrid('region-list');for(const [key,name] of [['classic','Wald'],['mint','Minze'],['sunset','Sonne'],['night','Stern']])styles.append(button(name,()=>act('style',{style:key}),'region-choice',state.me.style===key));}
+    if(ward){const lead=card('Dein Look','Drehe deinen Panda, um die Kleidung von allen Seiten anzusehen.');lead.prepend(lookPreview(p.equipped,state.me.style));lead.append(button('Gespeicherte Outfits',()=>openPanel('outfits')),button('Zum Shop',()=>openPanel('shop')));const worn=h('div','worn-items');for(const k of Object.values(p.equipped||{}))if(items[k]){const n=itemPicture(k);n.title=items[k].name;n.setAttribute('role','img');n.setAttribute('aria-label',items[k].name);n.setAttribute('aria-hidden','false');worn.append(n);}lead.append(worn);content.append(lead);const styles=menuGrid('region-list');for(const [key,name] of [['classic','Wald'],['mint','Minze'],['sunset','Sonne'],['night','Stern']])styles.append(button(name,()=>act('style',{style:key}),'region-choice',state.me.style===key));}
     else subheading('Inselboutique',p.coins+' Credits · Kleidung, Accessoires und Einrichtung');
     const filters=h('div','fashion-filters'),cat=nextSelect(Object.entries(slots).filter(([k])=>!ward||!['furniture','petgear'].includes(k)),'Kategorie'),access=nextSelect([['all','Alle Freischaltungen'],['free','Standard'],['club','Club'],['beta','Beta'],['team','Team']],'Freischaltung');cat.value=f.slot;access.value=f.access;cat.addEventListener('change',()=>{f.slot=cat.value;f.page=0;renderPanel(type);});access.addEventListener('change',()=>{f.access=access.value;f.page=0;renderPanel(type);});filters.append(cat,access);content.append(filters);
     const list=Object.entries(items).filter(([k,v])=>(!ward||owned(k)&&!['furniture','petgear'].includes(v.type))&&(f.slot==='all'||v.type===f.slot)&&(f.access==='all'||(f.access==='club'?v.club_only:f.access==='beta'?v.beta_only:f.access==='team'?v.team_only:!v.club_only&&!v.beta_only&&!v.team_only)));
@@ -1116,9 +1067,12 @@
   async function boot(){
     if(nextCfg.rooms){const [clothing]=await Promise.all([art('next-clothes.png'),art('next-doki.png')]);gearAtlas=cleanGearAtlas(clothing);gearAtlasURL=typeof window!=='undefined'&&typeof gearAtlas.toBlob==='function'&&typeof URL.createObjectURL==='function'?await new Promise(resolve=>{gearAtlas.toBlob(b=>{try{resolve(URL.createObjectURL(b));}catch{resolve(gearAtlas.toDataURL('image/png'));}},'image/png');}):gearAtlas.toDataURL('image/png');}if(fieldCfg.stations)await art('living-props.png').catch(()=>{});if(pets.doki16_0)await art('living-doki.png');
     const sheet=await art('panda-walk.png');if(sheet.naturalWidth!==1241||sheet.naturalHeight!==1267)throw Error('Das Panda-Spriteblatt ist beschädigt.');
-    skins={classic:sheet};for(const key of Object.keys(TONES).filter(k=>k!=='classic'))skins[key]=palette(sheet,TONES[key]);
-    const idle=await art('panda-idle.png');idleSkins={classic:idle};for(const key of Object.keys(TONES).filter(k=>k!=='classic'))idleSkins[key]=palette(idle,TONES[key],IDLE_FRAMES.map(f=>[f]));
-    [petSheet,furnitureSheet,clothesSheet,hatSheet]=await Promise.all([art('pets.png'),art('furniture-fitted.png'),art('clothes.png'),art('hats-fitted.png')]);if(lifeCfg.resources){const hat=await art('club-hats.png');const layer=document.createElement('canvas');layer.width=hat.naturalWidth;layer.height=hat.naturalHeight;const g=layer.getContext('2d');g.drawImage(hat,0,0);const data=g.getImageData(0,0,layer.width,layer.height);for(let i=0;i<data.data.length;i+=4){const a=data.data;const lo=Math.min(a[i],a[i+1],a[i+2]),hi=Math.max(a[i],a[i+1],a[i+2]);a[i+3]=lo>227&&hi-lo<22?Math.round(clamp((247-lo)/20,0,1)*90):255;}g.putImageData(data,0,0);clubHatSheet=layer;}
+    const [idle,hatSheet,hatIcons,clothingIcons,petArt,furnitureArt]=await Promise.all([
+      art('panda-idle.png'),art('hats-fitted.png'),art('inventory-hats.webp'),art('inventory-clothes.webp'),art('pets.png'),art('furniture-fitted.png')
+    ]);
+    petSheet=petArt;furnitureSheet=furnitureArt;
+    window.PandokiWardrobe.configure({icons:window.PandokiInventoryIcons,images:{'inventory-hats.webp':hatIcons,'inventory-clothes.webp':clothingIcons},items,walkSheet:sheet,idleSheet:idle,walkFrames:FRAMES,standingFrames:IDLE_FRAMES,hatSheet});
+    wardrobeReady=true;
     if(catalog.expeditions)extraPetSheet=await art('expedition-pets.png');
     if(pets.starfox)horizonPetSheet=await art('horizon-doki.png');
     await art(regions.glade.art);

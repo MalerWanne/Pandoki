@@ -488,7 +488,10 @@ button.sequence-symbol{cursor:pointer;background:linear-gradient(#f7f3d9,#d4e3b1
 .next-world-strip .area-button{margin-left:auto;background:#f2e3b2;color:#38573b;border:1px solid #ad9c68}
 .next-world-strip #next-notice{flex-basis:100%;padding:5px 8px;border-radius:6px;background:#e8bc5c;color:#473319;font-weight:700}
 .touch-controls{display:none}
-.look-preview{display:block;width:96px;height:auto;max-width:100%;margin:0 auto;background:radial-gradient(ellipse,#ecedb8,#c9d6a5);border:1px solid #c1cc95;border-radius:12px}
+.look-preview-wrap{display:grid;justify-items:center;gap:6px;margin:0 auto 10px;width:min(100%,160px)}
+.look-preview{display:block;width:100%;height:auto;background:radial-gradient(ellipse at 50% 70%,#eeead7,#d8e5cb);border:1px solid #b0bf9a;border-radius:14px}
+.look-turn{width:100%;min-height:38px;border:1px solid #b3c09d;border-radius:9px;background:#faf7e9;color:#344b3b;font:inherit;font-weight:650;cursor:pointer}
+.look-turn:hover,.look-turn:focus-visible{background:#e8efd9;outline-offset:2px}
 .worn-items{display:flex;flex-wrap:wrap;gap:5px;align-items:center;justify-content:center}
 .worn-items .item-picture{width:53px;height:53px;min-height:0;margin:0}
 .fashion-filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}

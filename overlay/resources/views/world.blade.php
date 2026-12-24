@@ -98,6 +98,7 @@
 <script type="application/json" id="chat-catalog">@json(['presets'=>config('pandoki_chat.presets'),'emoji'=>config('pandoki_chat.emoji')])</script>
 @endsection
 @push('scripts')
-<script src="{{ asset('pandoki/inventory-icons.js') }}?v=1.0.0-beta.26.4" defer></script>
-<script src="{{ asset('pandoki/adventure.js') }}?v=1.0.0-beta.26.4" defer></script>
+<script src="{{ asset('pandoki/inventory-icons.js') }}?v=1.0.0-beta.26.5" defer></script>
+<script src="{{ asset('pandoki/wardrobe.js') }}?v=1.0.0-beta.26.5" defer></script>
+<script src="{{ asset('pandoki/adventure.js') }}?v=1.0.0-beta.26.5" defer></script>
 @endpush
